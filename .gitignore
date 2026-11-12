@@ -1,0 +1,9 @@
+.copilot-tracking/
+.ruff_cache/
+.venv/
+__pycache__/
+.git
+*.pyc
+*.pyo
+*.pyd
+*.pycache/

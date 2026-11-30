@@ -1,0 +1,4 @@
+# Needed ONCE, for scripts/01_convert_checkpoints.py, to read the authors' PyTorch
+# .ckpt files. The CPU build of PyTorch is enough (it is much smaller):
+#   pip install -r requirements-convert.txt --index-url https://download.pytorch.org/whl/cpu
+torch

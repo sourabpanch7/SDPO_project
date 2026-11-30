@@ -1,0 +1,69 @@
+{
+  "runtime": {
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "device_count": 1,
+    "gpu_name": "Tesla T4",
+    "gpu_total_memory_gb": 14.56
+  },
+  "benchmarks": [
+    {
+      "benchmark": "humaneval",
+      "metric": "pass@1",
+      "num_problems": 164,
+      "num_passed": 0,
+      "pass_at_1": 0.0,
+      "pass_at_1_percent": 0.0,
+      "status_counts": {
+        "fail": 21,
+        "syntax": 142,
+        "timeout": 1
+      },
+      "wall_seconds": 879.5,
+      "mean_gen_seconds": 5.305,
+      "gen_config": {
+        "max_new_tokens": 256,
+        "steps": 24,
+        "temperature": 0.7
+      },
+      "eval_config": {
+        "timeout_seconds": 8.0,
+        "seed": 0,
+        "max_problems": null
+      },
+      "model_id": "fredzzp/open-dcoder-0.5B"
+    },
+    {
+      "benchmark": "mbpp",
+      "metric": "pass@1",
+      "num_problems": 257,
+      "num_passed": 0,
+      "pass_at_1": 0.0,
+      "pass_at_1_percent": 0.0,
+      "status_counts": {
+        "syntax": 226,
+        "fail": 31
+      },
+      "wall_seconds": 1071.9,
+      "mean_gen_seconds": 4.162,
+      "gen_config": {
+        "max_new_tokens": 256,
+        "steps": 24,
+        "temperature": 0.7
+      },
+      "eval_config": {
+        "timeout_seconds": 8.0,
+        "seed": 0,
+        "max_problems": null
+      },
+      "model_id": "fredzzp/open-dcoder-0.5B"
+    }
+  ],
+  "published_open_dcoder_reference": {
+    "humaneval_pass1": 20.8,
+    "humaneval_pass10": 38.4,
+    "mbpp_pass1": 16.7,
+    "mbpp_pass10": 38.4,
+    "note": "Published numbers from Open-dLLM README; compare to our harness carefully."
+  }
+}

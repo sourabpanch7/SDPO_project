@@ -1,0 +1,48 @@
+{
+  "runtime": {
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "device_count": 1,
+    "gpu_name": "Tesla T4",
+    "gpu_total_memory_gb": 14.56
+  },
+  "benchmarks": [
+    {
+      "benchmark": "humaneval",
+      "metric": "pass@1",
+      "num_problems": 164,
+      "num_passed": 27,
+      "pass_at_1": 0.16463414634146342,
+      "pass_at_1_percent": 16.46,
+      "status_counts": {
+        "pass": 27,
+        "syntax": 48,
+        "fail": 89
+      },
+      "wall_seconds": 4397.2,
+      "mean_gen_seconds": 26.765,
+      "gen_config": {
+        "max_new_tokens": 128,
+        "steps": 128,
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 200,
+        "alg": "p2",
+        "alg_temp": 0.5
+      },
+      "eval_config": {
+        "timeout_seconds": 8.0,
+        "seed": 0,
+        "max_problems": null
+      },
+      "model_id": "fredzzp/open-dcoder-0.5B"
+    }
+  ],
+  "published_open_dcoder_reference": {
+    "humaneval_pass1": 20.8,
+    "humaneval_pass10": 38.4,
+    "mbpp_pass1": 16.7,
+    "mbpp_pass10": 38.4,
+    "note": "Published numbers from Open-dLLM README; compare to our harness carefully."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "code_sha256": "f96f6fa331edbac6e83003305b0a375a4bb3cf40f47740c96cf215312c3ffda1",
+  "files": {
+    "sdpo_dna/jax_sdpo/config.py": "fb27551f259e70a68180c43069ff5d56201317533c69ed54d9103a7e2d7584ab",
+    "sdpo_dna/log_results.py": "f4d5b2a24eb80acfa04a1882d7ab7deef4ab5309a4401d5cf2438564728d3456",
+    "sdpo_dna/notebooks/sdpo_jax_colab_tpu.ipynb": "8a2b154de7ef3e285c5f703c98fe526bbde9ae24ed6adc0724e6d347e85e1ee5",
+    "sdpo_dna/scripts/05_run_paper_pipeline.py": "6fa25d9feed2b924565dfc9abdd2899521aeb524559bc1594a39de03675dce66",
+    "sdpo_dna/scripts/06_run_more_seeds_and_average.py": "c86dbca726392364b4721037198d5a6e6615d0b9f89685380487606629247be8",
+    "sdpo_dna/scripts/_common.py": "3ba1e118a5b227ae449e9c4051f1781c8ed81759ee449ea2a7da7a6346d8256f",
+    "sdpo_dna/scripts/colab_run.py": "cf2480cb6a61970a511c7e606f5f992ddd7cb41fd5dec93d75afd287a0c5748a"
+  }
+}

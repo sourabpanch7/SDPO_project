@@ -1,0 +1,25 @@
+{
+  "benchmark": "humaneval",
+  "metric": "pass@1",
+  "num_problems": 8,
+  "num_passed": 0,
+  "pass_at_1": 0.0,
+  "pass_at_1_percent": 0.0,
+  "status_counts": {
+    "syntax": 7,
+    "fail": 1
+  },
+  "wall_seconds": 25.9,
+  "mean_gen_seconds": 3.229,
+  "gen_config": {
+    "max_new_tokens": 256,
+    "steps": 16,
+    "temperature": 0.2
+  },
+  "eval_config": {
+    "timeout_seconds": 8.0,
+    "seed": 0,
+    "max_problems": 8
+  },
+  "model_id": "fredzzp/open-dcoder-0.5B"
+}

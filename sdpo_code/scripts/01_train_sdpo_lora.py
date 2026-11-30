@@ -9,17 +9,17 @@ import random
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # the repository root holds sdpo_code/
 sys.path.insert(0, str(ROOT))
 
 import torch
 from peft import LoraConfig, get_peft_model
 from tqdm import tqdm
 
-from sdpo_code.config import MODEL_ID, run_dir
-from sdpo_code.model import load_model, runtime_summary
-from sdpo_code.preference_data import collate, load_mbpp_preferences
-from sdpo_code.sdpo_loss import sdpo_loss_on_batch
+from sdpo_code.harness.config import MODEL_ID, run_dir
+from sdpo_code.harness.model import load_model, runtime_summary
+from sdpo_code.harness.preference_data import collate, load_mbpp_preferences
+from sdpo_code.harness.sdpo_loss import sdpo_loss_on_batch
 
 
 def parse_args():

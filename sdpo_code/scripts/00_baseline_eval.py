@@ -8,12 +8,12 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # the repository root holds sdpo_code/
 sys.path.insert(0, str(ROOT))
 
-from sdpo_code.config import DEFAULT_ROOT, EvalConfig, GenConfig, run_dir
-from sdpo_code.evaluate import evaluate_pass_at_1
-from sdpo_code.model import load_model, runtime_summary
+from sdpo_code.harness.config import DEFAULT_ROOT, EvalConfig, GenConfig, run_dir
+from sdpo_code.harness.evaluate import evaluate_pass_at_1
+from sdpo_code.harness.model import load_model, runtime_summary
 
 
 def parse_args():

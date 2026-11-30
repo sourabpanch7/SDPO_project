@@ -1,0 +1,13 @@
+{
+  "steps": 400,
+  "beta": 0.5,
+  "lr": 0.0001,
+  "batch_size": 4,
+  "max_length": 256,
+  "lora_r": 16,
+  "num_examples": 240,
+  "loss_first": 0.06277936697006226,
+  "loss_last": 0.12259043008089066,
+  "loss_mean_last_20": 0.04242722885683179,
+  "adapter_dir": "/content/sdpo_code_runs/runs/sdpo_lora_stage1/lora"
+}

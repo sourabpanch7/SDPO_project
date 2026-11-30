@@ -1,0 +1,44 @@
+{
+  "delta_pp_fixed_vs_harness": 4.268292682926828,
+  "grader": "fixed-v1",
+  "legacy_label_agreement": 1.0,
+  "num_passed": 40,
+  "num_passed_harness": 33,
+  "num_passed_legacy": 33,
+  "num_problems": 164,
+  "pass_at_1": 0.24390243902439024,
+  "pass_at_1_ci95": [
+    0.18453161180997218,
+    0.3149965147093174
+  ],
+  "pass_at_1_harness": 0.20121951219512196,
+  "pass_at_1_legacy": 0.20121951219512196,
+  "pass_at_1_legacy_ci95": [
+    0.14702038949834256,
+    0.2690957581074953
+  ],
+  "rows": 164,
+  "samples_per_task": 1,
+  "seconds": 24.6,
+  "source_file": "stage1_humaneval_partial.jsonl",
+  "source_sha256": "9f1b1f8b753f90d89aa085254853707fb44eab501d3836846b197595c4666ca0",
+  "status_counts": {
+    "fail": 119,
+    "pass": 40,
+    "syntax": 4,
+    "timeout": 1
+  },
+  "status_counts_harness": {
+    "fail": 88,
+    "pass": 33,
+    "syntax": 42,
+    "timeout": 1
+  },
+  "status_counts_legacy": {
+    "fail": 88,
+    "pass": 33,
+    "syntax": 42,
+    "timeout": 1
+  },
+  "unknown_task_ids": []
+}

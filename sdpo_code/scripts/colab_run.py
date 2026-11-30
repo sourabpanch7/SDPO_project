@@ -21,12 +21,14 @@ import tempfile
 import time
 from pathlib import Path
 
-PROJECT_FOLDER = Path(__file__).resolve().parents[1]
-REMOTE_CODE_DIR = "/content/sdpo_code"
+PROJECT_FOLDER = Path(__file__).resolve().parents[1]  # the sdpo_code module folder
+# The module is unpacked as /content/SDPO_project/sdpo_code so `import sdpo_code` works from the scripts.
+REMOTE_PROJECT_ROOT = "/content/SDPO_project"
+REMOTE_CODE_DIR = f"{REMOTE_PROJECT_ROOT}/sdpo_code"
 REMOTE_ARCHIVE = "/content/sdpo_code.tar.gz"
 REMOTE_RESULTS_ARCHIVE = "/content/sdpo_code_results.tar.gz"
 DEFAULT_ROOT = "/content/drive/MyDrive/sdpo_code_runs"
-SKIP_NAMES = {"__pycache__", ".pytest_cache", "colab_results", ".DS_Store",
+SKIP_NAMES = {"__pycache__", ".pytest_cache", "colab_results", "results", ".DS_Store",
               ".git", "sdpo_code_runs"}
 
 
@@ -67,11 +69,11 @@ def upload_code(session):
                     continue
                 if any(part in SKIP_NAMES for part in path.parts):
                     continue
-                tar.add(path, arcname=str(path.relative_to(PROJECT_FOLDER)))
+                tar.add(path, arcname=str(Path("sdpo_code") / path.relative_to(PROJECT_FOLDER)))
         print(f"Uploading code ({archive.stat().st_size / 1e6:.1f} MB) ...", flush=True)
         colab("upload", "-s", session, str(archive), REMOTE_ARCHIVE)
-    run_shell(session, f"rm -rf {REMOTE_CODE_DIR} && mkdir -p {REMOTE_CODE_DIR} "
-                       f"&& tar -xzf {REMOTE_ARCHIVE} -C {REMOTE_CODE_DIR}", cwd="/content")
+    run_shell(session, f"rm -rf {REMOTE_CODE_DIR} && mkdir -p {REMOTE_PROJECT_ROOT} "
+                       f"&& tar -xzf {REMOTE_ARCHIVE} -C {REMOTE_PROJECT_ROOT}", cwd="/content")
 
 
 def install_libraries(session):
@@ -274,7 +276,7 @@ def build_parser():
 
     sub.add_parser("status", help="session hardware").set_defaults(function=command_status)
     dl = sub.add_parser("download", help="copy metrics to this computer")
-    dl.add_argument("--destination", default="colab_results")
+    dl.add_argument("--destination", default=str(PROJECT_FOLDER / "results" / "colab_results"))
     dl.set_defaults(function=command_download)
     sub.add_parser("down", help="release the GPU").set_defaults(function=command_down)
     return parser

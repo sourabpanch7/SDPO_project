@@ -1,0 +1,26 @@
+{
+  "code_sha256": "660c8a0f89d3406cb01f16bc9a3266fea5181fef9543e510bb0912834b8a0ece",
+  "files": {
+    "sdpo_dna/colab/improvements/diagnostics.py": "adb9caf7564e046b1b4182e1c0b6d1903cdb7d569e59425e6d3630e9983b45ec",
+    "sdpo_dna/jax_sdpo/__init__.py": "f00465f1f47eb1b575922d2ccb0379704124b922a0bf724d724c9634fa45b76a",
+    "sdpo_dna/jax_sdpo/checkpoints.py": "df36d3bb1b718fce0e0b5a9b5f90af26658249a8cbdec15fdc13635b31dde604",
+    "sdpo_dna/jax_sdpo/config.py": "fb27551f259e70a68180c43069ff5d56201317533c69ed54d9103a7e2d7584ab",
+    "sdpo_dna/jax_sdpo/data.py": "505ace7bc4cdc31286f5c3ff6e671754198b2714c2873885bf10c8955b789484",
+    "sdpo_dna/jax_sdpo/devices.py": "3c452ce2e4b4ba2ddd155efebe6c21ee26dabdfd89267606a175e49a4fdea67e",
+    "sdpo_dna/jax_sdpo/diffusion.py": "c160a5903eb64ee269606ca5dc32906649907c8d57de68ce039e0f0a9e7d84ae",
+    "sdpo_dna/jax_sdpo/diffusion_model.py": "bc3662a82f94306e5c30d5b0bd5dab5a8e0d3d5da7d7496bce2f825695525120",
+    "sdpo_dna/jax_sdpo/enformer_oracle.py": "c2c4b33eff8a2b8ca624e9d0f740ab8186d8bfb4fff5e8712639c9a1423554fd",
+    "sdpo_dna/jax_sdpo/evaluation.py": "dfa3e92eea967e9a51ae1135f615b22e74918d0edf993b6f3005d8afcaa0bc02",
+    "sdpo_dna/jax_sdpo/generation.py": "3798ec4ec0f0f30b60965ace256794815dbd1ac0ffe5c3c3b637821f2722e7c7",
+    "sdpo_dna/jax_sdpo/layers.py": "2685372aeea18dac812dded5cb30417fa82f56f84252258c1d584f2a5b16000d",
+    "sdpo_dna/jax_sdpo/metrics.py": "3b0132d644db6d6810571f38605d21cffa617aa6ac887211797b57a3c2598c1a",
+    "sdpo_dna/jax_sdpo/oracles.py": "0101fec7b414c4be113ac5b3a0562fe92d149a2d2d7f7647e620ffccf4d11001",
+    "sdpo_dna/jax_sdpo/pipeline.py": "754f3eafa58f2aad128ba0b032c0b3e8971d4bdf3c64931acd8ce3897591fdc4",
+    "sdpo_dna/jax_sdpo/sdpo_loss.py": "7700e1ffc2a5405ceac5060f739c0ac792151dfbbdd3382daf8dbd712e5980ed",
+    "sdpo_dna/jax_sdpo/torch_conversion.py": "daffce205ccf898df5c3f22e52f54fed2546a07a56e5290f4c3261ced3e46c73",
+    "sdpo_dna/jax_sdpo/training.py": "a99bd9353a1bdddec32b1487c7c199102f3b3796f9777996ed7a5ff51ed0ab5e",
+    "sdpo_dna/log_results.py": "f4d5b2a24eb80acfa04a1882d7ab7deef4ab5309a4401d5cf2438564728d3456",
+    "sdpo_dna/scripts/04_train_stage.py": "d5ccd6368ceb13225a056e88d2d6d9373ec59f396988ee984922d79e25e4c62c",
+    "sdpo_dna/scripts/_common.py": "3ba1e118a5b227ae449e9c4051f1781c8ed81759ee449ea2a7da7a6346d8256f"
+  }
+}

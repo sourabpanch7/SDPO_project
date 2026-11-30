@@ -1,4 +1,0 @@
-# Data, converted weights and results are large; keep them out of git.
-sdpo_runs/
-__pycache__/
-*.pyc

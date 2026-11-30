@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdpo-project"
+version = "1.1.0"
+description = "SDPO (arXiv 2507.04832) for DNA enhancer design (sdpo_dna) and code generation (sdpo_code)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "mlflow>=3.0,!=3.17.0"]
+
+[project.optional-dependencies]
+dna-tpu = ["jax[tpu]>=0.4.30", "optax>=0.2.2", "pandas", "scipy"]
+code = ["torch", "transformers==4.51.3", "peft==0.15.2", "human-eval==1.0.3", "datasets>=2.19",
+        "huggingface-hub>=0.30,<1.0", "safetensors>=0.4.3", "accelerate>=0.26", "tqdm"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["sdpo_dna*", "sdpo_code*"]
+exclude = ["*.tests", "*.tests.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["sdpo_dna/tests", "sdpo_code/tests"]

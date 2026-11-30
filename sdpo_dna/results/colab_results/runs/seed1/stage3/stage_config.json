@@ -1,0 +1,9 @@
+{
+  "stage": 3,
+  "beta": 0.064,
+  "batch_size": 918,
+  "epochs": 2,
+  "learning_rate": 7.4e-06,
+  "num_relabeled_samples": 10000,
+  "seed": 1
+}

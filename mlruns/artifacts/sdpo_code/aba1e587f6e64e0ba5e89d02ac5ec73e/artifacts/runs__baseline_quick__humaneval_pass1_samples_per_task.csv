@@ -1,0 +1,9 @@
+task_id,status_harness,status_legacy,status,passed
+HumanEval/0,syntax,syntax,syntax,False
+HumanEval/1,syntax,syntax,syntax,False
+HumanEval/2,syntax,syntax,syntax,False
+HumanEval/3,fail,fail,fail,False
+HumanEval/4,syntax,syntax,syntax,False
+HumanEval/5,syntax,syntax,syntax,False
+HumanEval/6,syntax,syntax,syntax,False
+HumanEval/7,syntax,syntax,syntax,False

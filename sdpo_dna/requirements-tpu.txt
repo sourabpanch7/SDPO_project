@@ -1,0 +1,8 @@
+# Everything needed to TRAIN and EVALUATE on a Google TPU (Colab or Cloud TPU VM).
+#   pip install -r requirements-tpu.txt
+# On a machine without a TPU, replace jax[tpu] by plain "jax" (CPU) or "jax[cuda12]" (GPU).
+jax[tpu]>=0.4.30
+optax>=0.2.2
+numpy
+pandas
+scipy

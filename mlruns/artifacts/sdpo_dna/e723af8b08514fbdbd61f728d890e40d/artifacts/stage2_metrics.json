@@ -1,0 +1,10 @@
+{
+  "num_sequences": 640,
+  "pred_activity_median": 5.672931671142578,
+  "pred_activity_mean": 5.552115440368652,
+  "atac_acc_percent": 94.84375,
+  "kmer3_corr": 0.9426799014364605,
+  "jaspar_corr": null,
+  "app_log_lik_median": -257.79656982421875,
+  "app_log_lik_mean": -257.2069396972656
+}

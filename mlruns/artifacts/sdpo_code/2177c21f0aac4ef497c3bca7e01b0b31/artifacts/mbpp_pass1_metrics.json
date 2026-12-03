@@ -1,0 +1,25 @@
+{
+  "benchmark": "mbpp",
+  "metric": "pass@1",
+  "num_problems": 257,
+  "num_passed": 0,
+  "pass_at_1": 0.0,
+  "pass_at_1_percent": 0.0,
+  "status_counts": {
+    "syntax": 226,
+    "fail": 31
+  },
+  "wall_seconds": 1071.9,
+  "mean_gen_seconds": 4.162,
+  "gen_config": {
+    "max_new_tokens": 256,
+    "steps": 24,
+    "temperature": 0.7
+  },
+  "eval_config": {
+    "timeout_seconds": 8.0,
+    "seed": 0,
+    "max_problems": null
+  },
+  "model_id": "fredzzp/open-dcoder-0.5B"
+}

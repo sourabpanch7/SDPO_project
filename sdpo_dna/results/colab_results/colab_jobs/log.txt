@@ -1,0 +1,1179 @@
+
+===== python scripts/03_evaluate.py --root /content/drive/MyDrive/sdpo_runs --stage 0 =====
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+Devices: 1 x TPU v5 lite (tpu)
+Project folder: /content/drive/MyDrive/sdpo_runs
+Loaded 735,156 sequences of length 200 from gosai_all.csv
+Top 0.1% reference set: 736 sequences
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== pretrained (640 sequences) ===
+metric                          ours    paper (pretrained)
+pred_activity_median           0.160                  0.17
+atac_acc_percent               1.562                   1.5
+kmer3_corr                    -0.045                -0.061
+jaspar_corr                  not run                 0.249
+app_log_lik_median          -261.172                  -261
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed0/pretrained
+
+===== python scripts/04_train_stage.py --root /content/drive/MyDrive/sdpo_runs --stage 1 =====
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+Devices: 1 x TPU v5 lite (tpu)
+Project folder: /content/drive/MyDrive/sdpo_runs
+Loaded 735,156 sequences of length 200 from gosai_all.csv
+
+Stage 1: beta=0.92, N=25, epochs=10, lr=9e-05
+735,156 sequences -> 29,407 steps per epoch, 294,070 steps in total
+  epoch 1 | step 1,000/294,070 | loss 0.9937 | grad norm 5.838 | 6.9 steps/s
+  epoch 1 | step 2,000/294,070 | loss 0.9166 | grad norm 2.261 | 13.1 steps/s
+  epoch 1 | step 3,000/294,070 | loss 0.9174 | grad norm 1.720 | 18.7 steps/s
+  epoch 1 | step 4,000/294,070 | loss 0.8954 | grad norm 2.759 | 23.8 steps/s
+  epoch 1 | step 5,000/294,070 | loss 0.9098 | grad norm 1.787 | 28.5 steps/s
+  epoch 1 | step 6,000/294,070 | loss 0.9117 | grad norm 5.686 | 32.7 steps/s
+  epoch 1 | step 7,000/294,070 | loss 0.9093 | grad norm 14.621 | 36.6 steps/s
+  epoch 1 | step 8,000/294,070 | loss 0.8965 | grad norm 11.693 | 40.2 steps/s
+  epoch 1 | step 9,000/294,070 | loss 0.9113 | grad norm 7.689 | 43.6 steps/s
+  epoch 1 | step 10,000/294,070 | loss 0.9177 | grad norm 2.836 | 46.6 steps/s
+  epoch 1 | step 11,000/294,070 | loss 0.8784 | grad norm 4.021 | 49.5 steps/s
+  epoch 1 | step 12,000/294,070 | loss 0.8889 | grad norm 1.897 | 52.2 steps/s
+  epoch 1 | step 13,000/294,070 | loss 0.8977 | grad norm 3.482 | 54.7 steps/s
+  epoch 1 | step 14,000/294,070 | loss 0.8998 | grad norm 1.195 | 57.0 steps/s
+  epoch 1 | step 15,000/294,070 | loss 0.9057 | grad norm 2.828 | 59.2 steps/s
+  epoch 1 | step 16,000/294,070 | loss 0.8888 | grad norm 7.473 | 61.3 steps/s
+  epoch 1 | step 17,000/294,070 | loss 0.8824 | grad norm 4.443 | 63.2 steps/s
+  epoch 1 | step 18,000/294,070 | loss 0.9112 | grad norm 3.233 | 65.1 steps/s
+  epoch 1 | step 19,000/294,070 | loss 0.8619 | grad norm 4.647 | 66.8 steps/s
+  epoch 1 | step 20,000/294,070 | loss 0.8706 | grad norm 3.731 | 68.5 steps/s
+  epoch 1 | step 21,000/294,070 | loss 0.8847 | grad norm 6.587 | 70.0 steps/s
+  epoch 1 | step 22,000/294,070 | loss 0.8950 | grad norm 8.601 | 71.5 steps/s
+  epoch 1 | step 23,000/294,070 | loss 0.8804 | grad norm 5.207 | 72.9 steps/s
+  epoch 1 | step 24,000/294,070 | loss 0.8641 | grad norm 4.237 | 74.2 steps/s
+  epoch 1 | step 25,000/294,070 | loss 0.9160 | grad norm 4.477 | 75.5 steps/s
+  epoch 1 | step 26,000/294,070 | loss 0.8747 | grad norm 3.163 | 76.7 steps/s
+  epoch 1 | step 27,000/294,070 | loss 0.8898 | grad norm 2.898 | 77.9 steps/s
+  epoch 1 | step 28,000/294,070 | loss 0.8778 | grad norm 9.403 | 79.0 steps/s
+  epoch 1 | step 29,000/294,070 | loss 0.9104 | grad norm 17.176 | 80.1 steps/s
+  finished epoch 1/10
+  epoch 2 | step 30,000/294,070 | loss 0.8611 | grad norm 5.619 | 69.4 steps/s
+  epoch 2 | step 31,000/294,070 | loss 0.8776 | grad norm 7.672 | 70.4 steps/s
+  epoch 2 | step 32,000/294,070 | loss 0.9176 | grad norm 3.614 | 71.4 steps/s
+  epoch 2 | step 33,000/294,070 | loss 0.8765 | grad norm 1.713 | 72.4 steps/s
+  epoch 2 | step 34,000/294,070 | loss 0.8778 | grad norm 6.374 | 73.4 steps/s
+  epoch 2 | step 35,000/294,070 | loss 0.8572 | grad norm 10.692 | 74.3 steps/s
+  epoch 2 | step 36,000/294,070 | loss 0.8656 | grad norm 3.996 | 75.2 steps/s
+  epoch 2 | step 37,000/294,070 | loss 0.8876 | grad norm 4.016 | 76.0 steps/s
+  epoch 2 | step 38,000/294,070 | loss 0.8344 | grad norm 4.305 | 76.9 steps/s
+  epoch 2 | step 39,000/294,070 | loss 0.8549 | grad norm 15.501 | 77.7 steps/s
+  epoch 2 | step 40,000/294,070 | loss 0.8613 | grad norm 4.481 | 78.4 steps/s
+  epoch 2 | step 41,000/294,070 | loss 0.8872 | grad norm 4.654 | 79.2 steps/s
+  epoch 2 | step 42,000/294,070 | loss 0.9047 | grad norm 3.484 | 79.9 steps/s
+  epoch 2 | step 43,000/294,070 | loss 0.8614 | grad norm 8.629 | 80.6 steps/s
+  epoch 2 | step 44,000/294,070 | loss 0.8737 | grad norm 7.552 | 81.3 steps/s
+  epoch 2 | step 45,000/294,070 | loss 0.8619 | grad norm 2.161 | 82.0 steps/s
+  epoch 2 | step 46,000/294,070 | loss 0.8533 | grad norm 12.952 | 82.6 steps/s
+  epoch 2 | step 47,000/294,070 | loss 0.8526 | grad norm 4.572 | 83.3 steps/s
+  epoch 2 | step 48,000/294,070 | loss 0.8484 | grad norm 2.622 | 83.9 steps/s
+  epoch 2 | step 49,000/294,070 | loss 0.8397 | grad norm 2.399 | 84.5 steps/s
+  epoch 2 | step 50,000/294,070 | loss 0.8338 | grad norm 5.762 | 85.1 steps/s
+  epoch 2 | step 51,000/294,070 | loss 0.8667 | grad norm 3.893 | 85.6 steps/s
+  epoch 2 | step 52,000/294,070 | loss 0.8608 | grad norm 11.034 | 86.2 steps/s
+  epoch 2 | step 53,000/294,070 | loss 0.8513 | grad norm 6.095 | 86.7 steps/s
+  epoch 2 | step 54,000/294,070 | loss 0.8369 | grad norm 1.956 | 87.3 steps/s
+  epoch 2 | step 55,000/294,070 | loss 0.8484 | grad norm 1.048 | 87.8 steps/s
+  epoch 2 | step 56,000/294,070 | loss 0.8224 | grad norm 4.559 | 88.3 steps/s
+  epoch 2 | step 57,000/294,070 | loss 0.8534 | grad norm 2.527 | 88.8 steps/s
+  epoch 2 | step 58,000/294,070 | loss 0.8467 | grad norm 3.829 | 89.2 steps/s
+  finished epoch 2/10
+  epoch 3 | step 59,000/294,070 | loss 0.8141 | grad norm 2.618 | 89.6 steps/s
+  epoch 3 | step 60,000/294,070 | loss 0.8492 | grad norm 6.520 | 90.0 steps/s
+  epoch 3 | step 61,000/294,070 | loss 0.8161 | grad norm 3.488 | 90.4 steps/s
+  epoch 3 | step 62,000/294,070 | loss 0.8725 | grad norm 6.388 | 90.9 steps/s
+  epoch 3 | step 63,000/294,070 | loss 0.8643 | grad norm 1.997 | 91.3 steps/s
+  epoch 3 | step 64,000/294,070 | loss 0.8388 | grad norm 8.323 | 91.7 steps/s
+  epoch 3 | step 65,000/294,070 | loss 0.8393 | grad norm 5.505 | 92.1 steps/s
+  epoch 3 | step 66,000/294,070 | loss 0.8345 | grad norm 3.477 | 92.5 steps/s
+  epoch 3 | step 67,000/294,070 | loss 0.8305 | grad norm 1.622 | 92.9 steps/s
+  epoch 3 | step 68,000/294,070 | loss 0.8369 | grad norm 3.177 | 93.3 steps/s
+  epoch 3 | step 69,000/294,070 | loss 0.8359 | grad norm 2.505 | 93.7 steps/s
+  epoch 3 | step 70,000/294,070 | loss 0.8227 | grad norm 2.860 | 94.0 steps/s
+  epoch 3 | step 71,000/294,070 | loss 0.8613 | grad norm 2.636 | 94.4 steps/s
+  epoch 3 | step 72,000/294,070 | loss 0.8023 | grad norm 6.331 | 94.7 steps/s
+  epoch 3 | step 73,000/294,070 | loss 0.8481 | grad norm 2.692 | 95.1 steps/s
+  epoch 3 | step 74,000/294,070 | loss 0.8523 | grad norm 7.068 | 95.4 steps/s
+  epoch 3 | step 75,000/294,070 | loss 0.8359 | grad norm 4.177 | 95.7 steps/s
+  epoch 3 | step 76,000/294,070 | loss 0.7961 | grad norm 7.389 | 96.1 steps/s
+  epoch 3 | step 77,000/294,070 | loss 0.8434 | grad norm 3.755 | 96.4 steps/s
+  epoch 3 | step 78,000/294,070 | loss 0.8807 | grad norm 2.477 | 96.7 steps/s
+  epoch 3 | step 79,000/294,070 | loss 0.8282 | grad norm 6.296 | 97.0 steps/s
+  epoch 3 | step 80,000/294,070 | loss 0.8290 | grad norm 5.745 | 97.3 steps/s
+  epoch 3 | step 81,000/294,070 | loss 0.8336 | grad norm 5.935 | 97.6 steps/s
+  epoch 3 | step 82,000/294,070 | loss 0.8378 | grad norm 5.950 | 97.9 steps/s
+  epoch 3 | step 83,000/294,070 | loss 0.8460 | grad norm 3.558 | 98.2 steps/s
+  epoch 3 | step 84,000/294,070 | loss 0.8589 | grad norm 5.583 | 98.4 steps/s
+  epoch 3 | step 85,000/294,070 | loss 0.8442 | grad norm 3.416 | 98.7 steps/s
+  epoch 3 | step 86,000/294,070 | loss 0.8287 | grad norm 3.574 | 99.0 steps/s
+  epoch 3 | step 87,000/294,070 | loss 0.8135 | grad norm 3.627 | 99.2 steps/s
+  epoch 3 | step 88,000/294,070 | loss 0.8502 | grad norm 3.807 | 99.5 steps/s
+  finished epoch 3/10
+  epoch 4 | step 89,000/294,070 | loss 0.8136 | grad norm 8.797 | 99.7 steps/s
+  epoch 4 | step 90,000/294,070 | loss 0.8312 | grad norm 4.274 | 100.0 steps/s
+  epoch 4 | step 91,000/294,070 | loss 0.8467 | grad norm 8.648 | 100.2 steps/s
+  epoch 4 | step 92,000/294,070 | loss 0.8408 | grad norm 11.121 | 100.4 steps/s
+  epoch 4 | step 93,000/294,070 | loss 0.8672 | grad norm 3.644 | 100.7 steps/s
+  epoch 4 | step 94,000/294,070 | loss 0.8015 | grad norm 3.251 | 100.9 steps/s
+  epoch 4 | step 95,000/294,070 | loss 0.7877 | grad norm 4.201 | 101.1 steps/s
+  epoch 4 | step 96,000/294,070 | loss 0.8083 | grad norm 4.353 | 101.4 steps/s
+  epoch 4 | step 97,000/294,070 | loss 0.8386 | grad norm 3.984 | 101.6 steps/s
+  epoch 4 | step 98,000/294,070 | loss 0.8264 | grad norm 2.560 | 101.8 steps/s
+  epoch 4 | step 99,000/294,070 | loss 0.7963 | grad norm 1.967 | 102.0 steps/s
+  epoch 4 | step 100,000/294,070 | loss 0.8261 | grad norm 1.868 | 102.2 steps/s
+  epoch 4 | step 101,000/294,070 | loss 0.8623 | grad norm 5.073 | 102.4 steps/s
+  epoch 4 | step 102,000/294,070 | loss 0.8339 | grad norm 6.043 | 102.6 steps/s
+  epoch 4 | step 103,000/294,070 | loss 0.8447 | grad norm 7.446 | 102.8 steps/s
+  epoch 4 | step 104,000/294,070 | loss 0.8424 | grad norm 4.829 | 103.0 steps/s
+  epoch 4 | step 105,000/294,070 | loss 0.8061 | grad norm 11.533 | 103.2 steps/s
+  epoch 4 | step 106,000/294,070 | loss 0.8487 | grad norm 8.949 | 103.4 steps/s
+  epoch 4 | step 107,000/294,070 | loss 0.8354 | grad norm 2.541 | 103.6 steps/s
+  epoch 4 | step 108,000/294,070 | loss 0.8418 | grad norm 9.675 | 103.8 steps/s
+  epoch 4 | step 109,000/294,070 | loss 0.8319 | grad norm 6.283 | 104.0 steps/s
+  epoch 4 | step 110,000/294,070 | loss 0.8471 | grad norm 3.223 | 104.2 steps/s
+  epoch 4 | step 111,000/294,070 | loss 0.8244 | grad norm 6.959 | 104.3 steps/s
+  epoch 4 | step 112,000/294,070 | loss 0.8239 | grad norm 1.469 | 104.5 steps/s
+  epoch 4 | step 113,000/294,070 | loss 0.8151 | grad norm 2.768 | 104.7 steps/s
+  epoch 4 | step 114,000/294,070 | loss 0.7918 | grad norm 3.861 | 104.9 steps/s
+  epoch 4 | step 115,000/294,070 | loss 0.8421 | grad norm 3.889 | 105.0 steps/s
+  epoch 4 | step 116,000/294,070 | loss 0.8288 | grad norm 1.889 | 105.2 steps/s
+  epoch 4 | step 117,000/294,070 | loss 0.7858 | grad norm 4.221 | 105.4 steps/s
+  finished epoch 4/10
+  epoch 5 | step 118,000/294,070 | loss 0.8367 | grad norm 2.496 | 105.5 steps/s
+  epoch 5 | step 119,000/294,070 | loss 0.8365 | grad norm 3.640 | 105.6 steps/s
+  epoch 5 | step 120,000/294,070 | loss 0.8544 | grad norm 4.557 | 105.8 steps/s
+  epoch 5 | step 121,000/294,070 | loss 0.7843 | grad norm 3.770 | 105.9 steps/s
+  epoch 5 | step 122,000/294,070 | loss 0.8697 | grad norm 10.126 | 106.1 steps/s
+  epoch 5 | step 123,000/294,070 | loss 0.8108 | grad norm 3.857 | 106.2 steps/s
+  epoch 5 | step 124,000/294,070 | loss 0.8184 | grad norm 5.271 | 106.4 steps/s
+  epoch 5 | step 125,000/294,070 | loss 0.8309 | grad norm 4.710 | 106.5 steps/s
+  epoch 5 | step 126,000/294,070 | loss 0.7864 | grad norm 2.608 | 106.7 steps/s
+  epoch 5 | step 127,000/294,070 | loss 0.8222 | grad norm 5.016 | 106.8 steps/s
+  epoch 5 | step 128,000/294,070 | loss 0.8008 | grad norm 3.488 | 107.0 steps/s
+  epoch 5 | step 129,000/294,070 | loss 0.8180 | grad norm 8.981 | 107.1 steps/s
+  epoch 5 | step 130,000/294,070 | loss 0.7989 | grad norm 3.593 | 107.3 steps/s
+  epoch 5 | step 131,000/294,070 | loss 0.7794 | grad norm 3.079 | 107.4 steps/s
+  epoch 5 | step 132,000/294,070 | loss 0.7999 | grad norm 4.680 | 107.5 steps/s
+  epoch 5 | step 133,000/294,070 | loss 0.8060 | grad norm 6.733 | 107.7 steps/s
+  epoch 5 | step 134,000/294,070 | loss 0.8325 | grad norm 5.988 | 107.8 steps/s
+  epoch 5 | step 135,000/294,070 | loss 0.8718 | grad norm 5.289 | 107.9 steps/s
+  epoch 5 | step 136,000/294,070 | loss 0.8276 | grad norm 4.479 | 108.0 steps/s
+  epoch 5 | step 137,000/294,070 | loss 0.8524 | grad norm 3.638 | 108.2 steps/s
+  epoch 5 | step 138,000/294,070 | loss 0.8343 | grad norm 2.456 | 108.3 steps/s
+  epoch 5 | step 139,000/294,070 | loss 0.8123 | grad norm 1.027 | 108.4 steps/s
+  epoch 5 | step 140,000/294,070 | loss 0.8126 | grad norm 8.718 | 108.5 steps/s
+  epoch 5 | step 141,000/294,070 | loss 0.8040 | grad norm 3.589 | 108.7 steps/s
+  epoch 5 | step 142,000/294,070 | loss 0.8140 | grad norm 3.145 | 108.8 steps/s
+  epoch 5 | step 143,000/294,070 | loss 0.8218 | grad norm 6.038 | 108.9 steps/s
+  epoch 5 | step 144,000/294,070 | loss 0.8452 | grad norm 2.050 | 109.0 steps/s
+  epoch 5 | step 145,000/294,070 | loss 0.8265 | grad norm 8.593 | 109.1 steps/s
+  epoch 5 | step 146,000/294,070 | loss 0.8279 | grad norm 4.946 | 109.2 steps/s
+  epoch 5 | step 147,000/294,070 | loss 0.8286 | grad norm 5.664 | 109.4 steps/s
+  finished epoch 5/10
+  epoch 6 | step 148,000/294,070 | loss 0.7985 | grad norm 2.707 | 109.5 steps/s
+  epoch 6 | step 149,000/294,070 | loss 0.8235 | grad norm 2.461 | 109.6 steps/s
+  epoch 6 | step 150,000/294,070 | loss 0.8096 | grad norm 6.037 | 109.7 steps/s
+  epoch 6 | step 151,000/294,070 | loss 0.8188 | grad norm 4.225 | 109.8 steps/s
+  epoch 6 | step 152,000/294,070 | loss 0.8168 | grad norm 9.001 | 109.9 steps/s
+  epoch 6 | step 153,000/294,070 | loss 0.8386 | grad norm 3.464 | 110.0 steps/s
+  epoch 6 | step 154,000/294,070 | loss 0.8158 | grad norm 5.907 | 110.1 steps/s
+  epoch 6 | step 155,000/294,070 | loss 0.8116 | grad norm 9.071 | 110.2 steps/s
+  epoch 6 | step 156,000/294,070 | loss 0.8064 | grad norm 3.416 | 110.3 steps/s
+  epoch 6 | step 157,000/294,070 | loss 0.8040 | grad norm 4.452 | 110.4 steps/s
+  epoch 6 | step 158,000/294,070 | loss 0.8125 | grad norm 2.989 | 110.5 steps/s
+  epoch 6 | step 159,000/294,070 | loss 0.8146 | grad norm 6.490 | 110.6 steps/s
+  epoch 6 | step 160,000/294,070 | loss 0.7805 | grad norm 2.625 | 110.7 steps/s
+  epoch 6 | step 161,000/294,070 | loss 0.7722 | grad norm 8.203 | 110.8 steps/s
+  epoch 6 | step 162,000/294,070 | loss 0.8335 | grad norm 11.695 | 110.9 steps/s
+  epoch 6 | step 163,000/294,070 | loss 0.8115 | grad norm 2.363 | 111.0 steps/s
+  epoch 6 | step 164,000/294,070 | loss 0.8218 | grad norm 3.673 | 111.1 steps/s
+  epoch 6 | step 165,000/294,070 | loss 0.7919 | grad norm 1.154 | 111.2 steps/s
+  epoch 6 | step 166,000/294,070 | loss 0.8231 | grad norm 2.456 | 111.3 steps/s
+  epoch 6 | step 167,000/294,070 | loss 0.8363 | grad norm 2.627 | 111.3 steps/s
+  epoch 6 | step 168,000/294,070 | loss 0.8310 | grad norm 7.622 | 111.4 steps/s
+  epoch 6 | step 169,000/294,070 | loss 0.8239 | grad norm 3.898 | 111.5 steps/s
+  epoch 6 | step 170,000/294,070 | loss 0.8175 | grad norm 3.244 | 111.6 steps/s
+  epoch 6 | step 171,000/294,070 | loss 0.8260 | grad norm 3.969 | 111.7 steps/s
+  epoch 6 | step 172,000/294,070 | loss 0.8040 | grad norm 2.702 | 111.8 steps/s
+  epoch 6 | step 173,000/294,070 | loss 0.7984 | grad norm 4.017 | 111.9 steps/s
+  epoch 6 | step 174,000/294,070 | loss 0.8066 | grad norm 3.540 | 111.9 steps/s
+  epoch 6 | step 175,000/294,070 | loss 0.8167 | grad norm 4.546 | 112.0 steps/s
+  epoch 6 | step 176,000/294,070 | loss 0.8077 | grad norm 5.353 | 112.1 steps/s
+  finished epoch 6/10
+  epoch 7 | step 177,000/294,070 | loss 0.7782 | grad norm 5.578 | 112.2 steps/s
+  epoch 7 | step 178,000/294,070 | loss 0.8190 | grad norm 5.309 | 112.2 steps/s
+  epoch 7 | step 179,000/294,070 | loss 0.7992 | grad norm 3.734 | 112.3 steps/s
+  epoch 7 | step 180,000/294,070 | loss 0.8047 | grad norm 2.588 | 112.4 steps/s
+  epoch 7 | step 181,000/294,070 | loss 0.7559 | grad norm 10.003 | 112.5 steps/s
+  epoch 7 | step 182,000/294,070 | loss 0.8045 | grad norm 3.118 | 112.5 steps/s
+  epoch 7 | step 183,000/294,070 | loss 0.7662 | grad norm 3.395 | 112.6 steps/s
+  epoch 7 | step 184,000/294,070 | loss 0.8273 | grad norm 5.552 | 112.7 steps/s
+  epoch 7 | step 185,000/294,070 | loss 0.8075 | grad norm 3.942 | 112.8 steps/s
+  epoch 7 | step 186,000/294,070 | loss 0.8116 | grad norm 3.530 | 112.9 steps/s
+  epoch 7 | step 187,000/294,070 | loss 0.7900 | grad norm 2.772 | 112.9 steps/s
+  epoch 7 | step 188,000/294,070 | loss 0.7960 | grad norm 5.801 | 113.0 steps/s
+  epoch 7 | step 189,000/294,070 | loss 0.8036 | grad norm 6.996 | 113.1 steps/s
+  epoch 7 | step 190,000/294,070 | loss 0.8262 | grad norm 2.145 | 113.1 steps/s
+  epoch 7 | step 191,000/294,070 | loss 0.8254 | grad norm 5.528 | 113.2 steps/s
+  epoch 7 | step 192,000/294,070 | loss 0.8036 | grad norm 3.897 | 113.3 steps/s
+  epoch 7 | step 193,000/294,070 | loss 0.8376 | grad norm 3.622 | 113.4 steps/s
+  epoch 7 | step 194,000/294,070 | loss 0.7983 | grad norm 4.906 | 113.4 steps/s
+  epoch 7 | step 195,000/294,070 | loss 0.7913 | grad norm 9.009 | 113.5 steps/s
+  epoch 7 | step 196,000/294,070 | loss 0.8103 | grad norm 5.592 | 113.6 steps/s
+  epoch 7 | step 197,000/294,070 | loss 0.8127 | grad norm 4.060 | 113.6 steps/s
+  epoch 7 | step 198,000/294,070 | loss 0.7822 | grad norm 4.494 | 113.7 steps/s
+  epoch 7 | step 199,000/294,070 | loss 0.8491 | grad norm 6.738 | 113.8 steps/s
+  epoch 7 | step 200,000/294,070 | loss 0.8125 | grad norm 2.797 | 113.8 steps/s
+  epoch 7 | step 201,000/294,070 | loss 0.7773 | grad norm 2.172 | 113.9 steps/s
+  epoch 7 | step 202,000/294,070 | loss 0.8205 | grad norm 3.832 | 114.0 steps/s
+  epoch 7 | step 203,000/294,070 | loss 0.8047 | grad norm 6.338 | 114.0 steps/s
+  epoch 7 | step 204,000/294,070 | loss 0.8057 | grad norm 6.020 | 114.1 steps/s
+  epoch 7 | step 205,000/294,070 | loss 0.8234 | grad norm 3.380 | 114.2 steps/s
+  finished epoch 7/10
+  epoch 8 | step 206,000/294,070 | loss 0.7981 | grad norm 4.301 | 114.2 steps/s
+  epoch 8 | step 207,000/294,070 | loss 0.8305 | grad norm 1.667 | 114.2 steps/s
+  epoch 8 | step 208,000/294,070 | loss 0.8164 | grad norm 1.310 | 114.3 steps/s
+  epoch 8 | step 209,000/294,070 | loss 0.7916 | grad norm 4.481 | 114.3 steps/s
+  epoch 8 | step 210,000/294,070 | loss 0.8136 | grad norm 6.530 | 114.4 steps/s
+  epoch 8 | step 211,000/294,070 | loss 0.7894 | grad norm 5.860 | 114.5 steps/s
+  epoch 8 | step 212,000/294,070 | loss 0.8107 | grad norm 7.612 | 114.5 steps/s
+  epoch 8 | step 213,000/294,070 | loss 0.7993 | grad norm 8.224 | 114.6 steps/s
+  epoch 8 | step 214,000/294,070 | loss 0.8175 | grad norm 2.655 | 114.6 steps/s
+  epoch 8 | step 215,000/294,070 | loss 0.7781 | grad norm 4.651 | 114.7 steps/s
+  epoch 8 | step 216,000/294,070 | loss 0.7921 | grad norm 1.565 | 114.8 steps/s
+  epoch 8 | step 217,000/294,070 | loss 0.8196 | grad norm 6.028 | 114.8 steps/s
+  epoch 8 | step 218,000/294,070 | loss 0.8180 | grad norm 2.838 | 114.9 steps/s
+  epoch 8 | step 219,000/294,070 | loss 0.8156 | grad norm 3.714 | 114.9 steps/s
+  epoch 8 | step 220,000/294,070 | loss 0.7977 | grad norm 1.971 | 115.0 steps/s
+  epoch 8 | step 221,000/294,070 | loss 0.7677 | grad norm 3.704 | 115.0 steps/s
+  epoch 8 | step 222,000/294,070 | loss 0.8015 | grad norm 5.239 | 115.1 steps/s
+  epoch 8 | step 223,000/294,070 | loss 0.8108 | grad norm 2.546 | 115.1 steps/s
+  epoch 8 | step 224,000/294,070 | loss 0.7831 | grad norm 9.812 | 115.2 steps/s
+  epoch 8 | step 225,000/294,070 | loss 0.7686 | grad norm 2.351 | 115.2 steps/s
+  epoch 8 | step 226,000/294,070 | loss 0.7644 | grad norm 1.690 | 115.3 steps/s
+  epoch 8 | step 227,000/294,070 | loss 0.7883 | grad norm 2.374 | 115.4 steps/s
+  epoch 8 | step 228,000/294,070 | loss 0.7960 | grad norm 2.403 | 115.4 steps/s
+  epoch 8 | step 229,000/294,070 | loss 0.7888 | grad norm 2.698 | 115.5 steps/s
+  epoch 8 | step 230,000/294,070 | loss 0.7944 | grad norm 2.751 | 115.5 steps/s
+  epoch 8 | step 231,000/294,070 | loss 0.7719 | grad norm 3.549 | 115.6 steps/s
+  epoch 8 | step 232,000/294,070 | loss 0.7929 | grad norm 2.456 | 115.6 steps/s
+  epoch 8 | step 233,000/294,070 | loss 0.7764 | grad norm 2.652 | 115.7 steps/s
+  epoch 8 | step 234,000/294,070 | loss 0.8098 | grad norm 3.798 | 115.7 steps/s
+  epoch 8 | step 235,000/294,070 | loss 0.8209 | grad norm 13.097 | 115.8 steps/s
+  finished epoch 8/10
+  epoch 9 | step 236,000/294,070 | loss 0.7859 | grad norm 4.708 | 115.8 steps/s
+  epoch 9 | step 237,000/294,070 | loss 0.7795 | grad norm 5.843 | 115.8 steps/s
+  epoch 9 | step 238,000/294,070 | loss 0.7568 | grad norm 4.367 | 115.9 steps/s
+  epoch 9 | step 239,000/294,070 | loss 0.8002 | grad norm 4.180 | 115.9 steps/s
+  epoch 9 | step 240,000/294,070 | loss 0.7867 | grad norm 2.566 | 116.0 steps/s
+  epoch 9 | step 241,000/294,070 | loss 0.7981 | grad norm 3.281 | 116.0 steps/s
+  epoch 9 | step 242,000/294,070 | loss 0.7679 | grad norm 5.746 | 116.1 steps/s
+  epoch 9 | step 243,000/294,070 | loss 0.7846 | grad norm 7.020 | 116.1 steps/s
+  epoch 9 | step 244,000/294,070 | loss 0.7747 | grad norm 2.491 | 116.2 steps/s
+  epoch 9 | step 245,000/294,070 | loss 0.7968 | grad norm 1.791 | 116.2 steps/s
+  epoch 9 | step 246,000/294,070 | loss 0.8079 | grad norm 7.879 | 116.3 steps/s
+  epoch 9 | step 247,000/294,070 | loss 0.8002 | grad norm 1.236 | 116.3 steps/s
+  epoch 9 | step 248,000/294,070 | loss 0.8052 | grad norm 9.911 | 116.4 steps/s
+  epoch 9 | step 249,000/294,070 | loss 0.8235 | grad norm 3.430 | 116.4 steps/s
+  epoch 9 | step 250,000/294,070 | loss 0.7991 | grad norm 1.398 | 116.4 steps/s
+  epoch 9 | step 251,000/294,070 | loss 0.7908 | grad norm 5.383 | 116.5 steps/s
+  epoch 9 | step 252,000/294,070 | loss 0.8099 | grad norm 3.426 | 116.5 steps/s
+  epoch 9 | step 253,000/294,070 | loss 0.7947 | grad norm 2.051 | 116.6 steps/s
+  epoch 9 | step 254,000/294,070 | loss 0.7875 | grad norm 3.456 | 116.6 steps/s
+  epoch 9 | step 255,000/294,070 | loss 0.8060 | grad norm 3.887 | 116.7 steps/s
+  epoch 9 | step 256,000/294,070 | loss 0.7988 | grad norm 3.214 | 116.7 steps/s
+  epoch 9 | step 257,000/294,070 | loss 0.7716 | grad norm 3.598 | 116.7 steps/s
+  epoch 9 | step 258,000/294,070 | loss 0.7935 | grad norm 6.160 | 116.8 steps/s
+  epoch 9 | step 259,000/294,070 | loss 0.8016 | grad norm 4.395 | 116.8 steps/s
+  epoch 9 | step 260,000/294,070 | loss 0.8087 | grad norm 2.226 | 116.9 steps/s
+  epoch 9 | step 261,000/294,070 | loss 0.8171 | grad norm 4.338 | 116.9 steps/s
+  epoch 9 | step 262,000/294,070 | loss 0.7880 | grad norm 2.317 | 116.9 steps/s
+  epoch 9 | step 263,000/294,070 | loss 0.7970 | grad norm 7.487 | 117.0 steps/s
+  epoch 9 | step 264,000/294,070 | loss 0.7854 | grad norm 3.408 | 117.0 steps/s
+  finished epoch 9/10
+  epoch 10 | step 265,000/294,070 | loss 0.7596 | grad norm 1.967 | 117.0 steps/s
+  epoch 10 | step 266,000/294,070 | loss 0.7719 | grad norm 2.389 | 117.1 steps/s
+  epoch 10 | step 267,000/294,070 | loss 0.7963 | grad norm 3.194 | 117.1 steps/s
+  epoch 10 | step 268,000/294,070 | loss 0.7888 | grad norm 10.936 | 117.2 steps/s
+  epoch 10 | step 269,000/294,070 | loss 0.8029 | grad norm 6.634 | 117.2 steps/s
+  epoch 10 | step 270,000/294,070 | loss 0.8058 | grad norm 3.612 | 117.2 steps/s
+  epoch 10 | step 271,000/294,070 | loss 0.7551 | grad norm 11.483 | 117.3 steps/s
+  epoch 10 | step 272,000/294,070 | loss 0.7764 | grad norm 4.361 | 117.3 steps/s
+  epoch 10 | step 273,000/294,070 | loss 0.7922 | grad norm 5.753 | 117.3 steps/s
+  epoch 10 | step 274,000/294,070 | loss 0.7661 | grad norm 9.245 | 117.4 steps/s
+  epoch 10 | step 275,000/294,070 | loss 0.7823 | grad norm 2.947 | 117.4 steps/s
+  epoch 10 | step 276,000/294,070 | loss 0.8091 | grad norm 3.355 | 117.5 steps/s
+  epoch 10 | step 277,000/294,070 | loss 0.8014 | grad norm 2.720 | 117.5 steps/s
+  epoch 10 | step 278,000/294,070 | loss 0.7710 | grad norm 5.984 | 117.5 steps/s
+  epoch 10 | step 279,000/294,070 | loss 0.8025 | grad norm 4.307 | 117.6 steps/s
+  epoch 10 | step 280,000/294,070 | loss 0.7907 | grad norm 2.326 | 117.6 steps/s
+  epoch 10 | step 281,000/294,070 | loss 0.7916 | grad norm 17.505 | 117.6 steps/s
+  epoch 10 | step 282,000/294,070 | loss 0.8178 | grad norm 3.259 | 117.7 steps/s
+  epoch 10 | step 283,000/294,070 | loss 0.8011 | grad norm 3.629 | 117.7 steps/s
+  epoch 10 | step 284,000/294,070 | loss 0.7845 | grad norm 3.327 | 117.7 steps/s
+  epoch 10 | step 285,000/294,070 | loss 0.8030 | grad norm 27.458 | 117.8 steps/s
+  epoch 10 | step 286,000/294,070 | loss 0.7848 | grad norm 2.498 | 117.8 steps/s
+  epoch 10 | step 287,000/294,070 | loss 0.7699 | grad norm 2.351 | 117.8 steps/s
+  epoch 10 | step 288,000/294,070 | loss 0.8021 | grad norm 2.949 | 117.9 steps/s
+  epoch 10 | step 289,000/294,070 | loss 0.8103 | grad norm 3.172 | 117.9 steps/s
+  epoch 10 | step 290,000/294,070 | loss 0.7882 | grad norm 2.919 | 118.0 steps/s
+  epoch 10 | step 291,000/294,070 | loss 0.7699 | grad norm 9.688 | 118.0 steps/s
+  epoch 10 | step 292,000/294,070 | loss 0.8043 | grad norm 5.561 | 118.0 steps/s
+  epoch 10 | step 293,000/294,070 | loss 0.7758 | grad norm 4.752 | 118.0 steps/s
+  epoch 10 | step 294,000/294,070 | loss 0.8489 | grad norm 5.939 | 118.1 steps/s
+  finished epoch 10/10
+Stage 1 done in 41.5 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage1/final_params.pkl
+Loaded 735,156 sequences of length 200 from gosai_all.csv
+Top 0.1% reference set: 736 sequences
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage1 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           4.652                   6.3
+atac_acc_percent              81.719                  94.8
+kmer3_corr                     0.960                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -256.664                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage1
+
+===== python scripts/04_train_stage.py --root /content/drive/MyDrive/sdpo_runs --stage 2 =====
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+Devices: 1 x TPU v5 lite (tpu)
+Project folder: /content/drive/MyDrive/sdpo_runs
+Generating 10,000 sequences for Stage 2 ...
+Labeling them with the finetune oracle ...
+Saved 10,000 labeled sequences to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage2/labeled_data.csv
+
+Stage 2: beta=0.4, N=200, epochs=2, lr=1e-05
+10,000 sequences -> 50 steps per epoch, 100 steps in total
+  finished epoch 1/2
+  finished epoch 2/2
+Stage 2 done in 1.8 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage2/final_params.pkl
+Loaded 735,156 sequences of length 200 from gosai_all.csv
+Top 0.1% reference set: 736 sequences
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage2 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           5.673                   6.3
+atac_acc_percent              94.844                  94.8
+kmer3_corr                     0.943                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -257.797                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage2
+
+===== python scripts/04_train_stage.py --root /content/drive/MyDrive/sdpo_runs --stage 3 =====
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+Devices: 1 x TPU v5 lite (tpu)
+Project folder: /content/drive/MyDrive/sdpo_runs
+Generating 10,000 sequences for Stage 3 ...
+Labeling them with the finetune oracle ...
+Saved 10,000 labeled sequences to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage3/labeled_data.csv
+
+Stage 3: beta=0.064, N=918, epochs=2, lr=7.4e-06
+10,000 sequences -> 11 steps per epoch, 22 steps in total
+  finished epoch 1/2
+  finished epoch 2/2
+Stage 3 done in 3.1 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage3/final_params.pkl
+Loaded 735,156 sequences of length 200 from gosai_all.csv
+Top 0.1% reference set: 736 sequences
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage3 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           5.815                   6.3
+atac_acc_percent              96.250                  94.8
+kmer3_corr                     0.931                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -257.702                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage3
+
+===== python scripts/06_run_more_seeds_and_average.py --root /content/drive/MyDrive/sdpo_runs --seeds 1 2 --average-with 0 1 2 =====
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+Devices: 1 x TPU v5 lite (tpu)
+Project folder: /content/drive/MyDrive/sdpo_runs
+Loaded 735,156 sequences of length 200 from gosai_all.csv
+Top 0.1% reference set: 736 sequences
+
+################ seed 1 ################
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== pretrained (640 sequences) ===
+metric                          ours    paper (pretrained)
+pred_activity_median           0.178                  0.17
+atac_acc_percent               2.188                   1.5
+kmer3_corr                    -0.043                -0.061
+jaspar_corr                  not run                 0.249
+app_log_lik_median          -261.233                  -261
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed1/pretrained
+
+Stage 1: beta=0.92, N=25, epochs=10, lr=9e-05
+735,156 sequences -> 29,407 steps per epoch, 294,070 steps in total
+  epoch 1 | step 1,000/294,070 | loss 0.9744 | grad norm 8.012 | 6.5 steps/s
+  epoch 1 | step 2,000/294,070 | loss 0.9329 | grad norm 7.073 | 12.5 steps/s
+  epoch 1 | step 3,000/294,070 | loss 0.9321 | grad norm 5.874 | 17.8 steps/s
+  epoch 1 | step 4,000/294,070 | loss 0.9144 | grad norm 3.299 | 22.7 steps/s
+  epoch 1 | step 5,000/294,070 | loss 0.9204 | grad norm 3.502 | 27.2 steps/s
+  epoch 1 | step 6,000/294,070 | loss 0.9266 | grad norm 2.495 | 31.3 steps/s
+  epoch 1 | step 7,000/294,070 | loss 0.9346 | grad norm 3.323 | 35.1 steps/s
+  epoch 1 | step 8,000/294,070 | loss 0.9472 | grad norm 2.668 | 38.6 steps/s
+  epoch 1 | step 9,000/294,070 | loss 0.9018 | grad norm 4.638 | 41.9 steps/s
+  epoch 1 | step 10,000/294,070 | loss 0.9210 | grad norm 1.111 | 44.9 steps/s
+  epoch 1 | step 11,000/294,070 | loss 0.8880 | grad norm 1.379 | 47.7 steps/s
+  epoch 1 | step 12,000/294,070 | loss 0.8981 | grad norm 1.230 | 50.4 steps/s
+  epoch 1 | step 13,000/294,070 | loss 0.8655 | grad norm 5.373 | 52.8 steps/s
+  epoch 1 | step 14,000/294,070 | loss 0.8954 | grad norm 1.680 | 55.2 steps/s
+  epoch 1 | step 15,000/294,070 | loss 0.9180 | grad norm 1.922 | 57.3 steps/s
+  epoch 1 | step 16,000/294,070 | loss 0.8864 | grad norm 2.804 | 59.4 steps/s
+  epoch 1 | step 17,000/294,070 | loss 0.8522 | grad norm 2.296 | 61.3 steps/s
+  epoch 1 | step 18,000/294,070 | loss 0.8660 | grad norm 1.380 | 63.2 steps/s
+  epoch 1 | step 19,000/294,070 | loss 0.8902 | grad norm 10.404 | 64.9 steps/s
+  epoch 1 | step 20,000/294,070 | loss 0.8740 | grad norm 3.869 | 66.6 steps/s
+  epoch 1 | step 21,000/294,070 | loss 0.8625 | grad norm 6.669 | 68.1 steps/s
+  epoch 1 | step 22,000/294,070 | loss 0.8597 | grad norm 4.905 | 69.6 steps/s
+  epoch 1 | step 23,000/294,070 | loss 0.8522 | grad norm 2.015 | 71.0 steps/s
+  epoch 1 | step 24,000/294,070 | loss 0.8616 | grad norm 7.018 | 72.4 steps/s
+  epoch 1 | step 25,000/294,070 | loss 0.8673 | grad norm 3.224 | 73.7 steps/s
+  epoch 1 | step 26,000/294,070 | loss 0.9152 | grad norm 4.839 | 74.9 steps/s
+  epoch 1 | step 27,000/294,070 | loss 0.8790 | grad norm 4.187 | 76.1 steps/s
+  epoch 1 | step 28,000/294,070 | loss 0.8693 | grad norm 8.020 | 77.2 steps/s
+  epoch 1 | step 29,000/294,070 | loss 0.8480 | grad norm 5.594 | 78.3 steps/s
+  finished epoch 1/10
+  epoch 2 | step 30,000/294,070 | loss 0.8476 | grad norm 7.435 | 67.6 steps/s
+  epoch 2 | step 31,000/294,070 | loss 0.8779 | grad norm 1.177 | 68.6 steps/s
+  epoch 2 | step 32,000/294,070 | loss 0.8600 | grad norm 2.844 | 69.6 steps/s
+  epoch 2 | step 33,000/294,070 | loss 0.8515 | grad norm 9.641 | 70.6 steps/s
+  epoch 2 | step 34,000/294,070 | loss 0.8657 | grad norm 8.513 | 71.6 steps/s
+  epoch 2 | step 35,000/294,070 | loss 0.8677 | grad norm 6.174 | 72.5 steps/s
+  epoch 2 | step 36,000/294,070 | loss 0.8755 | grad norm 3.223 | 73.4 steps/s
+  epoch 2 | step 37,000/294,070 | loss 0.8840 | grad norm 1.503 | 74.2 steps/s
+  epoch 2 | step 38,000/294,070 | loss 0.8675 | grad norm 2.899 | 75.1 steps/s
+  epoch 2 | step 39,000/294,070 | loss 0.8595 | grad norm 3.159 | 75.9 steps/s
+  epoch 2 | step 40,000/294,070 | loss 0.8503 | grad norm 1.889 | 76.7 steps/s
+  epoch 2 | step 41,000/294,070 | loss 0.8624 | grad norm 3.541 | 77.4 steps/s
+  epoch 2 | step 42,000/294,070 | loss 0.8414 | grad norm 4.059 | 78.2 steps/s
+  epoch 2 | step 43,000/294,070 | loss 0.8584 | grad norm 5.703 | 78.9 steps/s
+  epoch 2 | step 44,000/294,070 | loss 0.8307 | grad norm 4.505 | 79.6 steps/s
+  epoch 2 | step 45,000/294,070 | loss 0.8636 | grad norm 8.235 | 80.3 steps/s
+  epoch 2 | step 46,000/294,070 | loss 0.8601 | grad norm 2.092 | 80.9 steps/s
+  epoch 2 | step 47,000/294,070 | loss 0.8816 | grad norm 1.990 | 81.6 steps/s
+  epoch 2 | step 48,000/294,070 | loss 0.8594 | grad norm 8.178 | 82.2 steps/s
+  epoch 2 | step 49,000/294,070 | loss 0.8509 | grad norm 6.240 | 82.8 steps/s
+  epoch 2 | step 50,000/294,070 | loss 0.8389 | grad norm 3.785 | 83.4 steps/s
+  epoch 2 | step 51,000/294,070 | loss 0.8382 | grad norm 7.727 | 84.0 steps/s
+  epoch 2 | step 52,000/294,070 | loss 0.8251 | grad norm 5.286 | 84.5 steps/s
+  epoch 2 | step 53,000/294,070 | loss 0.8478 | grad norm 4.813 | 85.1 steps/s
+  epoch 2 | step 54,000/294,070 | loss 0.8463 | grad norm 1.852 | 85.6 steps/s
+  epoch 2 | step 55,000/294,070 | loss 0.8530 | grad norm 3.934 | 86.2 steps/s
+  epoch 2 | step 56,000/294,070 | loss 0.8695 | grad norm 2.355 | 86.7 steps/s
+  epoch 2 | step 57,000/294,070 | loss 0.8451 | grad norm 8.341 | 87.2 steps/s
+  epoch 2 | step 58,000/294,070 | loss 0.8461 | grad norm 3.903 | 87.7 steps/s
+  finished epoch 2/10
+  epoch 3 | step 59,000/294,070 | loss 0.8450 | grad norm 6.228 | 88.0 steps/s
+  epoch 3 | step 60,000/294,070 | loss 0.8405 | grad norm 4.451 | 88.5 steps/s
+  epoch 3 | step 61,000/294,070 | loss 0.8452 | grad norm 11.869 | 88.9 steps/s
+  epoch 3 | step 62,000/294,070 | loss 0.8528 | grad norm 1.954 | 89.4 steps/s
+  epoch 3 | step 63,000/294,070 | loss 0.8219 | grad norm 3.982 | 89.8 steps/s
+  epoch 3 | step 64,000/294,070 | loss 0.8251 | grad norm 4.522 | 90.2 steps/s
+  epoch 3 | step 65,000/294,070 | loss 0.8216 | grad norm 8.519 | 90.6 steps/s
+  epoch 3 | step 66,000/294,070 | loss 0.8298 | grad norm 1.359 | 91.0 steps/s
+  epoch 3 | step 67,000/294,070 | loss 0.8536 | grad norm 2.411 | 91.4 steps/s
+  epoch 3 | step 68,000/294,070 | loss 0.8160 | grad norm 6.047 | 91.8 steps/s
+  epoch 3 | step 69,000/294,070 | loss 0.8462 | grad norm 5.117 | 92.2 steps/s
+  epoch 3 | step 70,000/294,070 | loss 0.8501 | grad norm 6.571 | 92.6 steps/s
+  epoch 3 | step 71,000/294,070 | loss 0.8249 | grad norm 6.038 | 93.0 steps/s
+  epoch 3 | step 72,000/294,070 | loss 0.8403 | grad norm 3.372 | 93.3 steps/s
+  epoch 3 | step 73,000/294,070 | loss 0.8697 | grad norm 7.657 | 93.7 steps/s
+  epoch 3 | step 74,000/294,070 | loss 0.8510 | grad norm 2.863 | 94.0 steps/s
+  epoch 3 | step 75,000/294,070 | loss 0.8324 | grad norm 5.193 | 94.4 steps/s
+  epoch 3 | step 76,000/294,070 | loss 0.8801 | grad norm 8.293 | 94.7 steps/s
+  epoch 3 | step 77,000/294,070 | loss 0.8532 | grad norm 2.744 | 95.0 steps/s
+  epoch 3 | step 78,000/294,070 | loss 0.8328 | grad norm 1.462 | 95.3 steps/s
+  epoch 3 | step 79,000/294,070 | loss 0.8194 | grad norm 2.262 | 95.6 steps/s
+  epoch 3 | step 80,000/294,070 | loss 0.8236 | grad norm 2.376 | 96.0 steps/s
+  epoch 3 | step 81,000/294,070 | loss 0.8290 | grad norm 3.155 | 96.2 steps/s
+  epoch 3 | step 82,000/294,070 | loss 0.8190 | grad norm 4.729 | 96.5 steps/s
+  epoch 3 | step 83,000/294,070 | loss 0.8136 | grad norm 3.440 | 96.8 steps/s
+  epoch 3 | step 84,000/294,070 | loss 0.8453 | grad norm 3.619 | 97.1 steps/s
+  epoch 3 | step 85,000/294,070 | loss 0.8053 | grad norm 2.918 | 97.4 steps/s
+  epoch 3 | step 86,000/294,070 | loss 0.8175 | grad norm 11.324 | 97.7 steps/s
+  epoch 3 | step 87,000/294,070 | loss 0.8415 | grad norm 1.691 | 97.9 steps/s
+  epoch 3 | step 88,000/294,070 | loss 0.8166 | grad norm 3.982 | 98.2 steps/s
+  finished epoch 3/10
+  epoch 4 | step 89,000/294,070 | loss 0.8272 | grad norm 5.654 | 98.4 steps/s
+  epoch 4 | step 90,000/294,070 | loss 0.8429 | grad norm 6.471 | 98.7 steps/s
+  epoch 4 | step 91,000/294,070 | loss 0.8380 | grad norm 4.953 | 98.9 steps/s
+  epoch 4 | step 92,000/294,070 | loss 0.8604 | grad norm 3.797 | 99.2 steps/s
+  epoch 4 | step 93,000/294,070 | loss 0.8042 | grad norm 3.791 | 99.4 steps/s
+  epoch 4 | step 94,000/294,070 | loss 0.8420 | grad norm 3.383 | 99.7 steps/s
+  epoch 4 | step 95,000/294,070 | loss 0.8452 | grad norm 1.630 | 99.9 steps/s
+  epoch 4 | step 96,000/294,070 | loss 0.8105 | grad norm 4.698 | 100.1 steps/s
+  epoch 4 | step 97,000/294,070 | loss 0.8100 | grad norm 1.637 | 100.4 steps/s
+  epoch 4 | step 98,000/294,070 | loss 0.8439 | grad norm 2.640 | 100.6 steps/s
+  epoch 4 | step 99,000/294,070 | loss 0.7881 | grad norm 2.116 | 100.8 steps/s
+  epoch 4 | step 100,000/294,070 | loss 0.8121 | grad norm 2.074 | 101.0 steps/s
+  epoch 4 | step 101,000/294,070 | loss 0.8251 | grad norm 8.018 | 101.2 steps/s
+  epoch 4 | step 102,000/294,070 | loss 0.8292 | grad norm 2.355 | 101.5 steps/s
+  epoch 4 | step 103,000/294,070 | loss 0.8324 | grad norm 1.790 | 101.7 steps/s
+  epoch 4 | step 104,000/294,070 | loss 0.8439 | grad norm 2.855 | 101.9 steps/s
+  epoch 4 | step 105,000/294,070 | loss 0.8143 | grad norm 3.980 | 102.1 steps/s
+  epoch 4 | step 106,000/294,070 | loss 0.8092 | grad norm 9.928 | 102.3 steps/s
+  epoch 4 | step 107,000/294,070 | loss 0.8697 | grad norm 7.125 | 102.5 steps/s
+  epoch 4 | step 108,000/294,070 | loss 0.8443 | grad norm 8.365 | 102.7 steps/s
+  epoch 4 | step 109,000/294,070 | loss 0.8165 | grad norm 2.940 | 102.9 steps/s
+  epoch 4 | step 110,000/294,070 | loss 0.8192 | grad norm 9.221 | 103.0 steps/s
+  epoch 4 | step 111,000/294,070 | loss 0.8170 | grad norm 4.727 | 103.2 steps/s
+  epoch 4 | step 112,000/294,070 | loss 0.8358 | grad norm 1.984 | 103.4 steps/s
+  epoch 4 | step 113,000/294,070 | loss 0.8057 | grad norm 4.137 | 103.6 steps/s
+  epoch 4 | step 114,000/294,070 | loss 0.8437 | grad norm 3.531 | 103.8 steps/s
+  epoch 4 | step 115,000/294,070 | loss 0.8181 | grad norm 4.174 | 103.9 steps/s
+  epoch 4 | step 116,000/294,070 | loss 0.7991 | grad norm 5.524 | 104.1 steps/s
+  epoch 4 | step 117,000/294,070 | loss 0.7956 | grad norm 2.897 | 104.3 steps/s
+  finished epoch 4/10
+  epoch 5 | step 118,000/294,070 | loss 0.8473 | grad norm 2.924 | 104.4 steps/s
+  epoch 5 | step 119,000/294,070 | loss 0.7938 | grad norm 1.986 | 104.6 steps/s
+  epoch 5 | step 120,000/294,070 | loss 0.8275 | grad norm 3.657 | 104.7 steps/s
+  epoch 5 | step 121,000/294,070 | loss 0.8146 | grad norm 2.316 | 104.9 steps/s
+  epoch 5 | step 122,000/294,070 | loss 0.8088 | grad norm 5.212 | 105.0 steps/s
+  epoch 5 | step 123,000/294,070 | loss 0.8372 | grad norm 8.648 | 105.2 steps/s
+  epoch 5 | step 124,000/294,070 | loss 0.8409 | grad norm 4.188 | 105.3 steps/s
+  epoch 5 | step 125,000/294,070 | loss 0.8146 | grad norm 1.971 | 105.5 steps/s
+  epoch 5 | step 126,000/294,070 | loss 0.8487 | grad norm 1.913 | 105.6 steps/s
+  epoch 5 | step 127,000/294,070 | loss 0.7852 | grad norm 3.422 | 105.8 steps/s
+  epoch 5 | step 128,000/294,070 | loss 0.8137 | grad norm 3.368 | 105.9 steps/s
+  epoch 5 | step 129,000/294,070 | loss 0.7986 | grad norm 3.190 | 106.1 steps/s
+  epoch 5 | step 130,000/294,070 | loss 0.8124 | grad norm 8.653 | 106.2 steps/s
+  epoch 5 | step 131,000/294,070 | loss 0.8116 | grad norm 7.344 | 106.4 steps/s
+  epoch 5 | step 132,000/294,070 | loss 0.8440 | grad norm 1.912 | 106.5 steps/s
+  epoch 5 | step 133,000/294,070 | loss 0.7994 | grad norm 2.036 | 106.6 steps/s
+  epoch 5 | step 134,000/294,070 | loss 0.8271 | grad norm 1.706 | 106.8 steps/s
+  epoch 5 | step 135,000/294,070 | loss 0.8012 | grad norm 3.620 | 106.9 steps/s
+  epoch 5 | step 136,000/294,070 | loss 0.8020 | grad norm 7.464 | 107.1 steps/s
+  epoch 5 | step 137,000/294,070 | loss 0.8187 | grad norm 1.945 | 107.2 steps/s
+  epoch 5 | step 138,000/294,070 | loss 0.7918 | grad norm 2.026 | 107.3 steps/s
+  epoch 5 | step 139,000/294,070 | loss 0.7960 | grad norm 5.671 | 107.4 steps/s
+  epoch 5 | step 140,000/294,070 | loss 0.8181 | grad norm 2.254 | 107.6 steps/s
+  epoch 5 | step 141,000/294,070 | loss 0.8223 | grad norm 5.032 | 107.7 steps/s
+  epoch 5 | step 142,000/294,070 | loss 0.8013 | grad norm 2.196 | 107.8 steps/s
+  epoch 5 | step 143,000/294,070 | loss 0.8224 | grad norm 3.079 | 107.9 steps/s
+  epoch 5 | step 144,000/294,070 | loss 0.8278 | grad norm 13.561 | 108.1 steps/s
+  epoch 5 | step 145,000/294,070 | loss 0.8086 | grad norm 5.217 | 108.2 steps/s
+  epoch 5 | step 146,000/294,070 | loss 0.8179 | grad norm 7.463 | 108.3 steps/s
+  epoch 5 | step 147,000/294,070 | loss 0.7937 | grad norm 2.714 | 108.4 steps/s
+  finished epoch 5/10
+  epoch 6 | step 148,000/294,070 | loss 0.7681 | grad norm 7.350 | 108.5 steps/s
+  epoch 6 | step 149,000/294,070 | loss 0.7931 | grad norm 3.017 | 108.6 steps/s
+  epoch 6 | step 150,000/294,070 | loss 0.7872 | grad norm 3.580 | 108.7 steps/s
+  epoch 6 | step 151,000/294,070 | loss 0.7826 | grad norm 1.706 | 108.8 steps/s
+  epoch 6 | step 152,000/294,070 | loss 0.8364 | grad norm 3.109 | 109.0 steps/s
+  epoch 6 | step 153,000/294,070 | loss 0.8192 | grad norm 2.155 | 109.1 steps/s
+  epoch 6 | step 154,000/294,070 | loss 0.7970 | grad norm 4.614 | 109.2 steps/s
+  epoch 6 | step 155,000/294,070 | loss 0.8176 | grad norm 2.417 | 109.3 steps/s
+  epoch 6 | step 156,000/294,070 | loss 0.7706 | grad norm 3.483 | 109.4 steps/s
+  epoch 6 | step 157,000/294,070 | loss 0.8019 | grad norm 3.982 | 109.5 steps/s
+  epoch 6 | step 158,000/294,070 | loss 0.8165 | grad norm 4.289 | 109.6 steps/s
+  epoch 6 | step 159,000/294,070 | loss 0.8132 | grad norm 4.430 | 109.7 steps/s
+  epoch 6 | step 160,000/294,070 | loss 0.7935 | grad norm 2.532 | 109.8 steps/s
+  epoch 6 | step 161,000/294,070 | loss 0.8209 | grad norm 3.034 | 109.9 steps/s
+  epoch 6 | step 162,000/294,070 | loss 0.8068 | grad norm 2.267 | 110.0 steps/s
+  epoch 6 | step 163,000/294,070 | loss 0.8211 | grad norm 6.808 | 110.1 steps/s
+  epoch 6 | step 164,000/294,070 | loss 0.8330 | grad norm 3.896 | 110.2 steps/s
+  epoch 6 | step 165,000/294,070 | loss 0.7612 | grad norm 5.223 | 110.3 steps/s
+  epoch 6 | step 166,000/294,070 | loss 0.7980 | grad norm 3.135 | 110.4 steps/s
+  epoch 6 | step 167,000/294,070 | loss 0.8210 | grad norm 3.959 | 110.5 steps/s
+  epoch 6 | step 168,000/294,070 | loss 0.7965 | grad norm 2.357 | 110.6 steps/s
+  epoch 6 | step 169,000/294,070 | loss 0.7904 | grad norm 5.306 | 110.7 steps/s
+  epoch 6 | step 170,000/294,070 | loss 0.8239 | grad norm 5.812 | 110.8 steps/s
+  epoch 6 | step 171,000/294,070 | loss 0.7899 | grad norm 2.001 | 110.8 steps/s
+  epoch 6 | step 172,000/294,070 | loss 0.8350 | grad norm 6.480 | 110.9 steps/s
+  epoch 6 | step 173,000/294,070 | loss 0.8021 | grad norm 4.809 | 111.0 steps/s
+  epoch 6 | step 174,000/294,070 | loss 0.8007 | grad norm 4.177 | 111.1 steps/s
+  epoch 6 | step 175,000/294,070 | loss 0.8075 | grad norm 5.043 | 111.2 steps/s
+  epoch 6 | step 176,000/294,070 | loss 0.8351 | grad norm 2.408 | 111.3 steps/s
+  finished epoch 6/10
+  epoch 7 | step 177,000/294,070 | loss 0.7965 | grad norm 1.956 | 111.3 steps/s
+  epoch 7 | step 178,000/294,070 | loss 0.8201 | grad norm 6.134 | 111.4 steps/s
+  epoch 7 | step 179,000/294,070 | loss 0.7951 | grad norm 6.717 | 111.5 steps/s
+  epoch 7 | step 180,000/294,070 | loss 0.8508 | grad norm 3.599 | 111.6 steps/s
+  epoch 7 | step 181,000/294,070 | loss 0.8085 | grad norm 2.450 | 111.7 steps/s
+  epoch 7 | step 182,000/294,070 | loss 0.8472 | grad norm 2.331 | 111.7 steps/s
+  epoch 7 | step 183,000/294,070 | loss 0.7944 | grad norm 2.912 | 111.8 steps/s
+  epoch 7 | step 184,000/294,070 | loss 0.8188 | grad norm 3.592 | 111.9 steps/s
+  epoch 7 | step 185,000/294,070 | loss 0.7759 | grad norm 4.910 | 112.0 steps/s
+  epoch 7 | step 186,000/294,070 | loss 0.8205 | grad norm 6.182 | 112.1 steps/s
+  epoch 7 | step 187,000/294,070 | loss 0.7946 | grad norm 2.480 | 112.1 steps/s
+  epoch 7 | step 188,000/294,070 | loss 0.8076 | grad norm 8.893 | 112.2 steps/s
+  epoch 7 | step 189,000/294,070 | loss 0.8176 | grad norm 5.721 | 112.3 steps/s
+  epoch 7 | step 190,000/294,070 | loss 0.8069 | grad norm 2.435 | 112.4 steps/s
+  epoch 7 | step 191,000/294,070 | loss 0.8204 | grad norm 2.729 | 112.4 steps/s
+  epoch 7 | step 192,000/294,070 | loss 0.8005 | grad norm 7.517 | 112.5 steps/s
+  epoch 7 | step 193,000/294,070 | loss 0.8166 | grad norm 14.209 | 112.6 steps/s
+  epoch 7 | step 194,000/294,070 | loss 0.8094 | grad norm 4.295 | 112.7 steps/s
+  epoch 7 | step 195,000/294,070 | loss 0.7837 | grad norm 5.532 | 112.7 steps/s
+  epoch 7 | step 196,000/294,070 | loss 0.7733 | grad norm 2.989 | 112.8 steps/s
+  epoch 7 | step 197,000/294,070 | loss 0.8161 | grad norm 5.137 | 112.9 steps/s
+  epoch 7 | step 198,000/294,070 | loss 0.8343 | grad norm 2.348 | 112.9 steps/s
+  epoch 7 | step 199,000/294,070 | loss 0.7899 | grad norm 3.361 | 113.0 steps/s
+  epoch 7 | step 200,000/294,070 | loss 0.8148 | grad norm 3.186 | 113.1 steps/s
+  epoch 7 | step 201,000/294,070 | loss 0.8198 | grad norm 12.774 | 113.1 steps/s
+  epoch 7 | step 202,000/294,070 | loss 0.8109 | grad norm 6.814 | 113.2 steps/s
+  epoch 7 | step 203,000/294,070 | loss 0.7875 | grad norm 4.436 | 113.3 steps/s
+  epoch 7 | step 204,000/294,070 | loss 0.7789 | grad norm 1.733 | 113.3 steps/s
+  epoch 7 | step 205,000/294,070 | loss 0.7657 | grad norm 3.521 | 113.4 steps/s
+  finished epoch 7/10
+  epoch 8 | step 206,000/294,070 | loss 0.8135 | grad norm 2.884 | 113.4 steps/s
+  epoch 8 | step 207,000/294,070 | loss 0.8089 | grad norm 10.262 | 113.5 steps/s
+  epoch 8 | step 208,000/294,070 | loss 0.7935 | grad norm 5.714 | 113.5 steps/s
+  epoch 8 | step 209,000/294,070 | loss 0.8075 | grad norm 4.161 | 113.6 steps/s
+  epoch 8 | step 210,000/294,070 | loss 0.7788 | grad norm 14.772 | 113.7 steps/s
+  epoch 8 | step 211,000/294,070 | loss 0.8080 | grad norm 6.889 | 113.7 steps/s
+  epoch 8 | step 212,000/294,070 | loss 0.7804 | grad norm 7.718 | 113.8 steps/s
+  epoch 8 | step 213,000/294,070 | loss 0.8104 | grad norm 3.459 | 113.9 steps/s
+  epoch 8 | step 214,000/294,070 | loss 0.7847 | grad norm 2.156 | 113.9 steps/s
+  epoch 8 | step 215,000/294,070 | loss 0.7781 | grad norm 3.030 | 114.0 steps/s
+  epoch 8 | step 216,000/294,070 | loss 0.8068 | grad norm 6.580 | 114.0 steps/s
+  epoch 8 | step 217,000/294,070 | loss 0.8140 | grad norm 5.706 | 114.1 steps/s
+  epoch 8 | step 218,000/294,070 | loss 0.7780 | grad norm 3.705 | 114.2 steps/s
+  epoch 8 | step 219,000/294,070 | loss 0.7770 | grad norm 3.693 | 114.2 steps/s
+  epoch 8 | step 220,000/294,070 | loss 0.8210 | grad norm 8.977 | 114.3 steps/s
+  epoch 8 | step 221,000/294,070 | loss 0.8037 | grad norm 12.475 | 114.3 steps/s
+  epoch 8 | step 222,000/294,070 | loss 0.7839 | grad norm 6.372 | 114.4 steps/s
+  epoch 8 | step 223,000/294,070 | loss 0.8216 | grad norm 2.744 | 114.4 steps/s
+  epoch 8 | step 224,000/294,070 | loss 0.7917 | grad norm 5.502 | 114.5 steps/s
+  epoch 8 | step 225,000/294,070 | loss 0.7988 | grad norm 3.144 | 114.6 steps/s
+  epoch 8 | step 226,000/294,070 | loss 0.7961 | grad norm 2.259 | 114.6 steps/s
+  epoch 8 | step 227,000/294,070 | loss 0.7902 | grad norm 5.957 | 114.7 steps/s
+  epoch 8 | step 228,000/294,070 | loss 0.7794 | grad norm 3.957 | 114.7 steps/s
+  epoch 8 | step 229,000/294,070 | loss 0.7700 | grad norm 2.098 | 114.8 steps/s
+  epoch 8 | step 230,000/294,070 | loss 0.8133 | grad norm 2.456 | 114.8 steps/s
+  epoch 8 | step 231,000/294,070 | loss 0.8083 | grad norm 3.516 | 114.9 steps/s
+  epoch 8 | step 232,000/294,070 | loss 0.7999 | grad norm 3.143 | 114.9 steps/s
+  epoch 8 | step 233,000/294,070 | loss 0.8180 | grad norm 2.147 | 115.0 steps/s
+  epoch 8 | step 234,000/294,070 | loss 0.7879 | grad norm 5.721 | 115.0 steps/s
+  epoch 8 | step 235,000/294,070 | loss 0.7798 | grad norm 3.393 | 115.1 steps/s
+  finished epoch 8/10
+  epoch 9 | step 236,000/294,070 | loss 0.7961 | grad norm 1.414 | 115.1 steps/s
+  epoch 9 | step 237,000/294,070 | loss 0.7869 | grad norm 1.517 | 115.2 steps/s
+  epoch 9 | step 238,000/294,070 | loss 0.8072 | grad norm 4.933 | 115.2 steps/s
+  epoch 9 | step 239,000/294,070 | loss 0.7868 | grad norm 69.273 | 115.3 steps/s
+  epoch 9 | step 240,000/294,070 | loss 0.8148 | grad norm 5.254 | 115.3 steps/s
+  epoch 9 | step 241,000/294,070 | loss 0.8038 | grad norm 3.659 | 115.4 steps/s
+  epoch 9 | step 242,000/294,070 | loss 0.8103 | grad norm 6.238 | 115.4 steps/s
+  epoch 9 | step 243,000/294,070 | loss 0.7676 | grad norm 1.928 | 115.5 steps/s
+  epoch 9 | step 244,000/294,070 | loss 0.8277 | grad norm 5.592 | 115.5 steps/s
+  epoch 9 | step 245,000/294,070 | loss 0.7972 | grad norm 5.086 | 115.6 steps/s
+  epoch 9 | step 246,000/294,070 | loss 0.7930 | grad norm 4.791 | 115.6 steps/s
+  epoch 9 | step 247,000/294,070 | loss 0.7439 | grad norm 2.494 | 115.7 steps/s
+  epoch 9 | step 248,000/294,070 | loss 0.8257 | grad norm 2.466 | 115.7 steps/s
+  epoch 9 | step 249,000/294,070 | loss 0.8021 | grad norm 9.095 | 115.8 steps/s
+  epoch 9 | step 250,000/294,070 | loss 0.7760 | grad norm 2.963 | 115.8 steps/s
+  epoch 9 | step 251,000/294,070 | loss 0.8130 | grad norm 5.293 | 115.8 steps/s
+  epoch 9 | step 252,000/294,070 | loss 0.7682 | grad norm 8.686 | 115.9 steps/s
+  epoch 9 | step 253,000/294,070 | loss 0.7812 | grad norm 11.098 | 115.9 steps/s
+  epoch 9 | step 254,000/294,070 | loss 0.8038 | grad norm 2.364 | 116.0 steps/s
+  epoch 9 | step 255,000/294,070 | loss 0.7760 | grad norm 10.905 | 116.0 steps/s
+  epoch 9 | step 256,000/294,070 | loss 0.8350 | grad norm 3.348 | 116.1 steps/s
+  epoch 9 | step 257,000/294,070 | loss 0.7767 | grad norm 2.730 | 116.1 steps/s
+  epoch 9 | step 258,000/294,070 | loss 0.8042 | grad norm 3.384 | 116.2 steps/s
+  epoch 9 | step 259,000/294,070 | loss 0.7797 | grad norm 3.377 | 116.2 steps/s
+  epoch 9 | step 260,000/294,070 | loss 0.8067 | grad norm 1.588 | 116.3 steps/s
+  epoch 9 | step 261,000/294,070 | loss 0.7989 | grad norm 2.550 | 116.3 steps/s
+  epoch 9 | step 262,000/294,070 | loss 0.7591 | grad norm 4.101 | 116.3 steps/s
+  epoch 9 | step 263,000/294,070 | loss 0.8119 | grad norm 1.909 | 116.4 steps/s
+  epoch 9 | step 264,000/294,070 | loss 0.8095 | grad norm 2.697 | 116.4 steps/s
+  finished epoch 9/10
+  epoch 10 | step 265,000/294,070 | loss 0.8122 | grad norm 3.268 | 116.4 steps/s
+  epoch 10 | step 266,000/294,070 | loss 0.8008 | grad norm 4.930 | 116.5 steps/s
+  epoch 10 | step 267,000/294,070 | loss 0.7693 | grad norm 2.703 | 116.5 steps/s
+  epoch 10 | step 268,000/294,070 | loss 0.8053 | grad norm 5.486 | 116.5 steps/s
+  epoch 10 | step 269,000/294,070 | loss 0.8308 | grad norm 6.457 | 116.6 steps/s
+  epoch 10 | step 270,000/294,070 | loss 0.8076 | grad norm 2.090 | 116.6 steps/s
+  epoch 10 | step 271,000/294,070 | loss 0.7991 | grad norm 5.395 | 116.7 steps/s
+  epoch 10 | step 272,000/294,070 | loss 0.7651 | grad norm 1.842 | 116.7 steps/s
+  epoch 10 | step 273,000/294,070 | loss 0.7605 | grad norm 3.602 | 116.7 steps/s
+  epoch 10 | step 274,000/294,070 | loss 0.7925 | grad norm 2.039 | 116.8 steps/s
+  epoch 10 | step 275,000/294,070 | loss 0.7865 | grad norm 5.420 | 116.8 steps/s
+  epoch 10 | step 276,000/294,070 | loss 0.7890 | grad norm 2.062 | 116.9 steps/s
+  epoch 10 | step 277,000/294,070 | loss 0.7744 | grad norm 8.654 | 116.9 steps/s
+  epoch 10 | step 278,000/294,070 | loss 0.8106 | grad norm 2.786 | 116.9 steps/s
+  epoch 10 | step 279,000/294,070 | loss 0.7946 | grad norm 7.241 | 117.0 steps/s
+  epoch 10 | step 280,000/294,070 | loss 0.7836 | grad norm 2.151 | 117.0 steps/s
+  epoch 10 | step 281,000/294,070 | loss 0.8012 | grad norm 1.710 | 117.1 steps/s
+  epoch 10 | step 282,000/294,070 | loss 0.7953 | grad norm 4.801 | 117.1 steps/s
+  epoch 10 | step 283,000/294,070 | loss 0.8082 | grad norm 3.364 | 117.1 steps/s
+  epoch 10 | step 284,000/294,070 | loss 0.8170 | grad norm 2.474 | 117.2 steps/s
+  epoch 10 | step 285,000/294,070 | loss 0.7818 | grad norm 3.919 | 117.2 steps/s
+  epoch 10 | step 286,000/294,070 | loss 0.7858 | grad norm 5.604 | 117.2 steps/s
+  epoch 10 | step 287,000/294,070 | loss 0.7935 | grad norm 8.317 | 117.3 steps/s
+  epoch 10 | step 288,000/294,070 | loss 0.7923 | grad norm 4.138 | 117.3 steps/s
+  epoch 10 | step 289,000/294,070 | loss 0.7884 | grad norm 4.150 | 117.3 steps/s
+  epoch 10 | step 290,000/294,070 | loss 0.7805 | grad norm 3.868 | 117.4 steps/s
+  epoch 10 | step 291,000/294,070 | loss 0.7711 | grad norm 3.561 | 117.4 steps/s
+  epoch 10 | step 292,000/294,070 | loss 0.7493 | grad norm 4.781 | 117.4 steps/s
+  epoch 10 | step 293,000/294,070 | loss 0.7495 | grad norm 3.681 | 117.5 steps/s
+  epoch 10 | step 294,000/294,070 | loss 0.8041 | grad norm 1.803 | 117.5 steps/s
+  finished epoch 10/10
+Stage 1 done in 41.7 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage1/final_params.pkl
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage1 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           4.966                   6.3
+atac_acc_percent              88.906                  94.8
+kmer3_corr                     0.955                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -254.222                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage1
+Generating 10,000 sequences for Stage 2 ...
+Labeling them with the finetune oracle ...
+Saved 10,000 labeled sequences to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage2/labeled_data.csv
+
+Stage 2: beta=0.4, N=200, epochs=2, lr=1e-05
+10,000 sequences -> 50 steps per epoch, 100 steps in total
+  finished epoch 1/2
+  finished epoch 2/2
+Stage 2 done in 1.9 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage2/final_params.pkl
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage2 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           5.885                   6.3
+atac_acc_percent              98.594                  94.8
+kmer3_corr                     0.930                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -253.397                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage2
+Generating 10,000 sequences for Stage 3 ...
+Labeling them with the finetune oracle ...
+Saved 10,000 labeled sequences to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage3/labeled_data.csv
+
+Stage 3: beta=0.064, N=918, epochs=2, lr=7.4e-06
+10,000 sequences -> 11 steps per epoch, 22 steps in total
+  finished epoch 1/2
+  finished epoch 2/2
+Stage 3 done in 3.1 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage3/final_params.pkl
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage3 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           6.084                   6.3
+atac_acc_percent              98.281                  94.8
+kmer3_corr                     0.915                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -251.893                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage3
+
+################ seed 2 ################
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== pretrained (640 sequences) ===
+metric                          ours    paper (pretrained)
+pred_activity_median           0.140                  0.17
+atac_acc_percent               1.094                   1.5
+kmer3_corr                    -0.060                -0.061
+jaspar_corr                  not run                 0.249
+app_log_lik_median          -261.689                  -261
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed2/pretrained
+
+Stage 1: beta=0.92, N=25, epochs=10, lr=9e-05
+735,156 sequences -> 29,407 steps per epoch, 294,070 steps in total
+  epoch 1 | step 1,000/294,070 | loss 0.9722 | grad norm 16.694 | 6.9 steps/s
+  epoch 1 | step 2,000/294,070 | loss 0.9142 | grad norm 4.776 | 13.1 steps/s
+  epoch 1 | step 3,000/294,070 | loss 0.9139 | grad norm 10.664 | 18.6 steps/s
+  epoch 1 | step 4,000/294,070 | loss 0.9392 | grad norm 3.131 | 23.7 steps/s
+  epoch 1 | step 5,000/294,070 | loss 0.9354 | grad norm 5.521 | 28.3 steps/s
+  epoch 1 | step 6,000/294,070 | loss 0.9257 | grad norm 2.211 | 32.6 steps/s
+  epoch 1 | step 7,000/294,070 | loss 0.9210 | grad norm 6.982 | 36.5 steps/s
+  epoch 1 | step 8,000/294,070 | loss 0.8912 | grad norm 1.960 | 40.0 steps/s
+  epoch 1 | step 9,000/294,070 | loss 0.8894 | grad norm 3.767 | 43.4 steps/s
+  epoch 1 | step 10,000/294,070 | loss 0.8754 | grad norm 10.222 | 46.4 steps/s
+  epoch 1 | step 11,000/294,070 | loss 0.8597 | grad norm 5.738 | 49.3 steps/s
+  epoch 1 | step 12,000/294,070 | loss 0.8847 | grad norm 4.023 | 52.0 steps/s
+  epoch 1 | step 13,000/294,070 | loss 0.9060 | grad norm 3.137 | 54.5 steps/s
+  epoch 1 | step 14,000/294,070 | loss 0.8928 | grad norm 5.859 | 56.8 steps/s
+  epoch 1 | step 15,000/294,070 | loss 0.8555 | grad norm 6.807 | 59.0 steps/s
+  epoch 1 | step 16,000/294,070 | loss 0.8639 | grad norm 4.288 | 61.1 steps/s
+  epoch 1 | step 17,000/294,070 | loss 0.8818 | grad norm 3.947 | 63.0 steps/s
+  epoch 1 | step 18,000/294,070 | loss 0.9064 | grad norm 4.917 | 64.9 steps/s
+  epoch 1 | step 19,000/294,070 | loss 0.8927 | grad norm 12.027 | 66.6 steps/s
+  epoch 1 | step 20,000/294,070 | loss 0.8372 | grad norm 4.589 | 68.2 steps/s
+  epoch 1 | step 21,000/294,070 | loss 0.8836 | grad norm 4.275 | 69.8 steps/s
+  epoch 1 | step 22,000/294,070 | loss 0.9026 | grad norm 2.087 | 71.3 steps/s
+  epoch 1 | step 23,000/294,070 | loss 0.8490 | grad norm 5.472 | 72.7 steps/s
+  epoch 1 | step 24,000/294,070 | loss 0.8884 | grad norm 5.307 | 74.0 steps/s
+  epoch 1 | step 25,000/294,070 | loss 0.8952 | grad norm 3.771 | 75.3 steps/s
+  epoch 1 | step 26,000/294,070 | loss 0.8703 | grad norm 3.653 | 76.5 steps/s
+  epoch 1 | step 27,000/294,070 | loss 0.8799 | grad norm 3.064 | 77.7 steps/s
+  epoch 1 | step 28,000/294,070 | loss 0.8608 | grad norm 3.020 | 78.8 steps/s
+  epoch 1 | step 29,000/294,070 | loss 0.8496 | grad norm 5.024 | 79.9 steps/s
+  finished epoch 1/10
+  epoch 2 | step 30,000/294,070 | loss 0.8422 | grad norm 1.683 | 69.2 steps/s
+  epoch 2 | step 31,000/294,070 | loss 0.8651 | grad norm 5.898 | 70.3 steps/s
+  epoch 2 | step 32,000/294,070 | loss 0.8584 | grad norm 4.182 | 71.3 steps/s
+  epoch 2 | step 33,000/294,070 | loss 0.8756 | grad norm 5.778 | 72.3 steps/s
+  epoch 2 | step 34,000/294,070 | loss 0.8953 | grad norm 3.226 | 73.2 steps/s
+  epoch 2 | step 35,000/294,070 | loss 0.8482 | grad norm 5.101 | 74.1 steps/s
+  epoch 2 | step 36,000/294,070 | loss 0.8630 | grad norm 3.426 | 75.0 steps/s
+  epoch 2 | step 37,000/294,070 | loss 0.8478 | grad norm 2.067 | 75.9 steps/s
+  epoch 2 | step 38,000/294,070 | loss 0.8792 | grad norm 5.976 | 76.7 steps/s
+  epoch 2 | step 39,000/294,070 | loss 0.8379 | grad norm 2.637 | 77.5 steps/s
+  epoch 2 | step 40,000/294,070 | loss 0.8977 | grad norm 7.694 | 78.3 steps/s
+  epoch 2 | step 41,000/294,070 | loss 0.8904 | grad norm 3.918 | 79.0 steps/s
+  epoch 2 | step 42,000/294,070 | loss 0.8372 | grad norm 3.013 | 79.8 steps/s
+  epoch 2 | step 43,000/294,070 | loss 0.8709 | grad norm 1.165 | 80.5 steps/s
+  epoch 2 | step 44,000/294,070 | loss 0.8531 | grad norm 6.359 | 81.2 steps/s
+  epoch 2 | step 45,000/294,070 | loss 0.8612 | grad norm 10.077 | 81.8 steps/s
+  epoch 2 | step 46,000/294,070 | loss 0.8594 | grad norm 5.807 | 82.5 steps/s
+  epoch 2 | step 47,000/294,070 | loss 0.8848 | grad norm 8.059 | 83.1 steps/s
+  epoch 2 | step 48,000/294,070 | loss 0.8403 | grad norm 3.683 | 83.7 steps/s
+  epoch 2 | step 49,000/294,070 | loss 0.8461 | grad norm 8.767 | 84.3 steps/s
+  epoch 2 | step 50,000/294,070 | loss 0.8285 | grad norm 9.404 | 84.9 steps/s
+  epoch 2 | step 51,000/294,070 | loss 0.8657 | grad norm 5.098 | 85.5 steps/s
+  epoch 2 | step 52,000/294,070 | loss 0.8461 | grad norm 6.518 | 86.0 steps/s
+  epoch 2 | step 53,000/294,070 | loss 0.8443 | grad norm 3.059 | 86.6 steps/s
+  epoch 2 | step 54,000/294,070 | loss 0.8504 | grad norm 1.871 | 87.1 steps/s
+  epoch 2 | step 55,000/294,070 | loss 0.8365 | grad norm 4.144 | 87.6 steps/s
+  epoch 2 | step 56,000/294,070 | loss 0.8117 | grad norm 2.444 | 88.1 steps/s
+  epoch 2 | step 57,000/294,070 | loss 0.8530 | grad norm 2.140 | 88.6 steps/s
+  epoch 2 | step 58,000/294,070 | loss 0.8504 | grad norm 6.934 | 89.1 steps/s
+  finished epoch 2/10
+  epoch 3 | step 59,000/294,070 | loss 0.8765 | grad norm 2.907 | 89.6 steps/s
+  epoch 3 | step 60,000/294,070 | loss 0.8330 | grad norm 4.996 | 90.0 steps/s
+  epoch 3 | step 61,000/294,070 | loss 0.8302 | grad norm 3.576 | 90.4 steps/s
+  epoch 3 | step 62,000/294,070 | loss 0.8809 | grad norm 2.069 | 90.9 steps/s
+  epoch 3 | step 63,000/294,070 | loss 0.8476 | grad norm 5.274 | 91.3 steps/s
+  epoch 3 | step 64,000/294,070 | loss 0.8448 | grad norm 3.747 | 91.7 steps/s
+  epoch 3 | step 65,000/294,070 | loss 0.8213 | grad norm 2.501 | 92.1 steps/s
+  epoch 3 | step 66,000/294,070 | loss 0.8638 | grad norm 6.936 | 92.5 steps/s
+  epoch 3 | step 67,000/294,070 | loss 0.8565 | grad norm 4.595 | 92.9 steps/s
+  epoch 3 | step 68,000/294,070 | loss 0.8286 | grad norm 5.167 | 93.3 steps/s
+  epoch 3 | step 69,000/294,070 | loss 0.8567 | grad norm 2.524 | 93.7 steps/s
+  epoch 3 | step 70,000/294,070 | loss 0.8212 | grad norm 2.374 | 94.0 steps/s
+  epoch 3 | step 71,000/294,070 | loss 0.8155 | grad norm 5.002 | 94.4 steps/s
+  epoch 3 | step 72,000/294,070 | loss 0.8420 | grad norm 6.836 | 94.7 steps/s
+  epoch 3 | step 73,000/294,070 | loss 0.8517 | grad norm 8.323 | 95.1 steps/s
+  epoch 3 | step 74,000/294,070 | loss 0.8571 | grad norm 5.366 | 95.4 steps/s
+  epoch 3 | step 75,000/294,070 | loss 0.8389 | grad norm 5.148 | 95.7 steps/s
+  epoch 3 | step 76,000/294,070 | loss 0.8329 | grad norm 1.139 | 96.1 steps/s
+  epoch 3 | step 77,000/294,070 | loss 0.8115 | grad norm 10.066 | 96.4 steps/s
+  epoch 3 | step 78,000/294,070 | loss 0.8399 | grad norm 4.396 | 96.7 steps/s
+  epoch 3 | step 79,000/294,070 | loss 0.8309 | grad norm 11.272 | 97.0 steps/s
+  epoch 3 | step 80,000/294,070 | loss 0.8234 | grad norm 5.005 | 97.3 steps/s
+  epoch 3 | step 81,000/294,070 | loss 0.8304 | grad norm 2.815 | 97.6 steps/s
+  epoch 3 | step 82,000/294,070 | loss 0.8589 | grad norm 3.731 | 97.9 steps/s
+  epoch 3 | step 83,000/294,070 | loss 0.8164 | grad norm 2.388 | 98.1 steps/s
+  epoch 3 | step 84,000/294,070 | loss 0.8348 | grad norm 18.996 | 98.4 steps/s
+  epoch 3 | step 85,000/294,070 | loss 0.8270 | grad norm 8.711 | 98.7 steps/s
+  epoch 3 | step 86,000/294,070 | loss 0.8466 | grad norm 1.657 | 99.0 steps/s
+  epoch 3 | step 87,000/294,070 | loss 0.8058 | grad norm 2.272 | 99.2 steps/s
+  epoch 3 | step 88,000/294,070 | loss 0.8347 | grad norm 2.947 | 99.5 steps/s
+  finished epoch 3/10
+  epoch 4 | step 89,000/294,070 | loss 0.8393 | grad norm 9.444 | 99.7 steps/s
+  epoch 4 | step 90,000/294,070 | loss 0.8332 | grad norm 2.189 | 100.0 steps/s
+  epoch 4 | step 91,000/294,070 | loss 0.8210 | grad norm 3.947 | 100.2 steps/s
+  epoch 4 | step 92,000/294,070 | loss 0.8238 | grad norm 4.342 | 100.5 steps/s
+  epoch 4 | step 93,000/294,070 | loss 0.8171 | grad norm 5.379 | 100.7 steps/s
+  epoch 4 | step 94,000/294,070 | loss 0.8279 | grad norm 6.118 | 100.9 steps/s
+  epoch 4 | step 95,000/294,070 | loss 0.8184 | grad norm 4.987 | 101.2 steps/s
+  epoch 4 | step 96,000/294,070 | loss 0.8042 | grad norm 4.506 | 101.4 steps/s
+  epoch 4 | step 97,000/294,070 | loss 0.8175 | grad norm 3.142 | 101.6 steps/s
+  epoch 4 | step 98,000/294,070 | loss 0.8268 | grad norm 4.727 | 101.8 steps/s
+  epoch 4 | step 99,000/294,070 | loss 0.8586 | grad norm 2.573 | 102.0 steps/s
+  epoch 4 | step 100,000/294,070 | loss 0.8100 | grad norm 2.439 | 102.3 steps/s
+  epoch 4 | step 101,000/294,070 | loss 0.8116 | grad norm 5.684 | 102.5 steps/s
+  epoch 4 | step 102,000/294,070 | loss 0.8637 | grad norm 3.932 | 102.7 steps/s
+  epoch 4 | step 103,000/294,070 | loss 0.7976 | grad norm 2.852 | 102.9 steps/s
+  epoch 4 | step 104,000/294,070 | loss 0.8161 | grad norm 1.908 | 103.1 steps/s
+  epoch 4 | step 105,000/294,070 | loss 0.8188 | grad norm 3.582 | 103.3 steps/s
+  epoch 4 | step 106,000/294,070 | loss 0.8522 | grad norm 4.135 | 103.5 steps/s
+  epoch 4 | step 107,000/294,070 | loss 0.8399 | grad norm 6.280 | 103.6 steps/s
+  epoch 4 | step 108,000/294,070 | loss 0.8143 | grad norm 3.135 | 103.8 steps/s
+  epoch 4 | step 109,000/294,070 | loss 0.8163 | grad norm 1.516 | 104.0 steps/s
+  epoch 4 | step 110,000/294,070 | loss 0.8210 | grad norm 5.721 | 104.2 steps/s
+  epoch 4 | step 111,000/294,070 | loss 0.8361 | grad norm 9.503 | 104.4 steps/s
+  epoch 4 | step 112,000/294,070 | loss 0.7881 | grad norm 3.726 | 104.5 steps/s
+  epoch 4 | step 113,000/294,070 | loss 0.8026 | grad norm 2.453 | 104.7 steps/s
+  epoch 4 | step 114,000/294,070 | loss 0.8412 | grad norm 4.788 | 104.9 steps/s
+  epoch 4 | step 115,000/294,070 | loss 0.8263 | grad norm 4.486 | 105.1 steps/s
+  epoch 4 | step 116,000/294,070 | loss 0.8393 | grad norm 6.462 | 105.2 steps/s
+  epoch 4 | step 117,000/294,070 | loss 0.8492 | grad norm 9.558 | 105.4 steps/s
+  finished epoch 4/10
+  epoch 5 | step 118,000/294,070 | loss 0.7990 | grad norm 4.341 | 105.5 steps/s
+  epoch 5 | step 119,000/294,070 | loss 0.8441 | grad norm 3.199 | 105.7 steps/s
+  epoch 5 | step 120,000/294,070 | loss 0.8334 | grad norm 5.650 | 105.9 steps/s
+  epoch 5 | step 121,000/294,070 | loss 0.8122 | grad norm 2.414 | 106.0 steps/s
+  epoch 5 | step 122,000/294,070 | loss 0.8157 | grad norm 2.397 | 106.2 steps/s
+  epoch 5 | step 123,000/294,070 | loss 0.8204 | grad norm 7.461 | 106.3 steps/s
+  epoch 5 | step 124,000/294,070 | loss 0.7939 | grad norm 2.048 | 106.5 steps/s
+  epoch 5 | step 125,000/294,070 | loss 0.8165 | grad norm 1.862 | 106.6 steps/s
+  epoch 5 | step 126,000/294,070 | loss 0.8775 | grad norm 4.317 | 106.8 steps/s
+  epoch 5 | step 127,000/294,070 | loss 0.8198 | grad norm 4.491 | 106.9 steps/s
+  epoch 5 | step 128,000/294,070 | loss 0.8014 | grad norm 1.882 | 107.0 steps/s
+  epoch 5 | step 129,000/294,070 | loss 0.8481 | grad norm 1.349 | 107.2 steps/s
+  epoch 5 | step 130,000/294,070 | loss 0.8247 | grad norm 4.879 | 107.3 steps/s
+  epoch 5 | step 131,000/294,070 | loss 0.8172 | grad norm 4.983 | 107.5 steps/s
+  epoch 5 | step 132,000/294,070 | loss 0.8109 | grad norm 2.889 | 107.6 steps/s
+  epoch 5 | step 133,000/294,070 | loss 0.8273 | grad norm 3.242 | 107.7 steps/s
+  epoch 5 | step 134,000/294,070 | loss 0.8234 | grad norm 2.210 | 107.9 steps/s
+  epoch 5 | step 135,000/294,070 | loss 0.8151 | grad norm 3.034 | 108.0 steps/s
+  epoch 5 | step 136,000/294,070 | loss 0.8047 | grad norm 3.081 | 108.1 steps/s
+  epoch 5 | step 137,000/294,070 | loss 0.8245 | grad norm 5.566 | 108.2 steps/s
+  epoch 5 | step 138,000/294,070 | loss 0.8339 | grad norm 7.516 | 108.4 steps/s
+  epoch 5 | step 139,000/294,070 | loss 0.8685 | grad norm 5.024 | 108.5 steps/s
+  epoch 5 | step 140,000/294,070 | loss 0.8468 | grad norm 4.141 | 108.6 steps/s
+  epoch 5 | step 141,000/294,070 | loss 0.8068 | grad norm 2.828 | 108.7 steps/s
+  epoch 5 | step 142,000/294,070 | loss 0.7953 | grad norm 5.276 | 108.8 steps/s
+  epoch 5 | step 143,000/294,070 | loss 0.8162 | grad norm 1.820 | 109.0 steps/s
+  epoch 5 | step 144,000/294,070 | loss 0.8114 | grad norm 2.288 | 109.1 steps/s
+  epoch 5 | step 145,000/294,070 | loss 0.7967 | grad norm 4.416 | 109.2 steps/s
+  epoch 5 | step 146,000/294,070 | loss 0.8113 | grad norm 3.737 | 109.3 steps/s
+  epoch 5 | step 147,000/294,070 | loss 0.8112 | grad norm 5.386 | 109.4 steps/s
+  finished epoch 5/10
+  epoch 6 | step 148,000/294,070 | loss 0.7789 | grad norm 7.588 | 109.5 steps/s
+  epoch 6 | step 149,000/294,070 | loss 0.8405 | grad norm 2.857 | 109.6 steps/s
+  epoch 6 | step 150,000/294,070 | loss 0.7987 | grad norm 3.389 | 109.7 steps/s
+  epoch 6 | step 151,000/294,070 | loss 0.8490 | grad norm 2.821 | 109.8 steps/s
+  epoch 6 | step 152,000/294,070 | loss 0.8333 | grad norm 4.119 | 109.9 steps/s
+  epoch 6 | step 153,000/294,070 | loss 0.7833 | grad norm 3.088 | 110.0 steps/s
+  epoch 6 | step 154,000/294,070 | loss 0.8082 | grad norm 6.376 | 110.1 steps/s
+  epoch 6 | step 155,000/294,070 | loss 0.8149 | grad norm 3.578 | 110.2 steps/s
+  epoch 6 | step 156,000/294,070 | loss 0.8146 | grad norm 2.596 | 110.4 steps/s
+  epoch 6 | step 157,000/294,070 | loss 0.8150 | grad norm 7.951 | 110.5 steps/s
+  epoch 6 | step 158,000/294,070 | loss 0.8114 | grad norm 2.417 | 110.6 steps/s
+  epoch 6 | step 159,000/294,070 | loss 0.8067 | grad norm 4.100 | 110.7 steps/s
+  epoch 6 | step 160,000/294,070 | loss 0.8017 | grad norm 3.995 | 110.7 steps/s
+  epoch 6 | step 161,000/294,070 | loss 0.8314 | grad norm 11.054 | 110.8 steps/s
+  epoch 6 | step 162,000/294,070 | loss 0.8182 | grad norm 1.669 | 110.9 steps/s
+  epoch 6 | step 163,000/294,070 | loss 0.8068 | grad norm 15.996 | 111.0 steps/s
+  epoch 6 | step 164,000/294,070 | loss 0.8335 | grad norm 7.783 | 111.1 steps/s
+  epoch 6 | step 165,000/294,070 | loss 0.8041 | grad norm 1.379 | 111.2 steps/s
+  epoch 6 | step 166,000/294,070 | loss 0.8112 | grad norm 4.488 | 111.3 steps/s
+  epoch 6 | step 167,000/294,070 | loss 0.8267 | grad norm 21.612 | 111.4 steps/s
+  epoch 6 | step 168,000/294,070 | loss 0.8128 | grad norm 2.401 | 111.5 steps/s
+  epoch 6 | step 169,000/294,070 | loss 0.7942 | grad norm 2.702 | 111.6 steps/s
+  epoch 6 | step 170,000/294,070 | loss 0.8132 | grad norm 2.060 | 111.7 steps/s
+  epoch 6 | step 171,000/294,070 | loss 0.8297 | grad norm 7.235 | 111.7 steps/s
+  epoch 6 | step 172,000/294,070 | loss 0.7924 | grad norm 7.940 | 111.8 steps/s
+  epoch 6 | step 173,000/294,070 | loss 0.8412 | grad norm 4.324 | 111.9 steps/s
+  epoch 6 | step 174,000/294,070 | loss 0.8496 | grad norm 3.571 | 112.0 steps/s
+  epoch 6 | step 175,000/294,070 | loss 0.7682 | grad norm 4.096 | 112.1 steps/s
+  epoch 6 | step 176,000/294,070 | loss 0.8019 | grad norm 6.777 | 112.2 steps/s
+  finished epoch 6/10
+  epoch 7 | step 177,000/294,070 | loss 0.8474 | grad norm 1.024 | 112.2 steps/s
+  epoch 7 | step 178,000/294,070 | loss 0.8117 | grad norm 4.911 | 112.3 steps/s
+  epoch 7 | step 179,000/294,070 | loss 0.8128 | grad norm 1.875 | 112.4 steps/s
+  epoch 7 | step 180,000/294,070 | loss 0.8199 | grad norm 7.652 | 112.5 steps/s
+  epoch 7 | step 181,000/294,070 | loss 0.7649 | grad norm 3.348 | 112.5 steps/s
+  epoch 7 | step 182,000/294,070 | loss 0.8024 | grad norm 3.265 | 112.6 steps/s
+  epoch 7 | step 183,000/294,070 | loss 0.7835 | grad norm 4.939 | 112.7 steps/s
+  epoch 7 | step 184,000/294,070 | loss 0.7935 | grad norm 2.039 | 112.8 steps/s
+  epoch 7 | step 185,000/294,070 | loss 0.7905 | grad norm 2.995 | 112.9 steps/s
+  epoch 7 | step 186,000/294,070 | loss 0.8088 | grad norm 5.603 | 112.9 steps/s
+  epoch 7 | step 187,000/294,070 | loss 0.8340 | grad norm 1.504 | 113.0 steps/s
+  epoch 7 | step 188,000/294,070 | loss 0.8211 | grad norm 1.942 | 113.1 steps/s
+  epoch 7 | step 189,000/294,070 | loss 0.8123 | grad norm 6.091 | 113.2 steps/s
+  epoch 7 | step 190,000/294,070 | loss 0.8038 | grad norm 5.153 | 113.2 steps/s
+  epoch 7 | step 191,000/294,070 | loss 0.8006 | grad norm 1.918 | 113.3 steps/s
+  epoch 7 | step 192,000/294,070 | loss 0.8359 | grad norm 4.003 | 113.4 steps/s
+  epoch 7 | step 193,000/294,070 | loss 0.8039 | grad norm 2.082 | 113.4 steps/s
+  epoch 7 | step 194,000/294,070 | loss 0.8008 | grad norm 3.565 | 113.5 steps/s
+  epoch 7 | step 195,000/294,070 | loss 0.7956 | grad norm 12.786 | 113.6 steps/s
+  epoch 7 | step 196,000/294,070 | loss 0.8386 | grad norm 1.889 | 113.6 steps/s
+  epoch 7 | step 197,000/294,070 | loss 0.8105 | grad norm 3.098 | 113.7 steps/s
+  epoch 7 | step 198,000/294,070 | loss 0.7956 | grad norm 2.762 | 113.8 steps/s
+  epoch 7 | step 199,000/294,070 | loss 0.7890 | grad norm 6.462 | 113.8 steps/s
+  epoch 7 | step 200,000/294,070 | loss 0.8088 | grad norm 3.392 | 113.9 steps/s
+  epoch 7 | step 201,000/294,070 | loss 0.8175 | grad norm 5.978 | 114.0 steps/s
+  epoch 7 | step 202,000/294,070 | loss 0.7913 | grad norm 2.469 | 114.0 steps/s
+  epoch 7 | step 203,000/294,070 | loss 0.8153 | grad norm 8.107 | 114.1 steps/s
+  epoch 7 | step 204,000/294,070 | loss 0.8274 | grad norm 5.003 | 114.2 steps/s
+  epoch 7 | step 205,000/294,070 | loss 0.8048 | grad norm 2.784 | 114.2 steps/s
+  finished epoch 7/10
+  epoch 8 | step 206,000/294,070 | loss 0.8045 | grad norm 6.746 | 114.3 steps/s
+  epoch 8 | step 207,000/294,070 | loss 0.7985 | grad norm 3.444 | 114.3 steps/s
+  epoch 8 | step 208,000/294,070 | loss 0.7939 | grad norm 5.051 | 114.4 steps/s
+  epoch 8 | step 209,000/294,070 | loss 0.7986 | grad norm 3.545 | 114.5 steps/s
+  epoch 8 | step 210,000/294,070 | loss 0.7915 | grad norm 7.223 | 114.5 steps/s
+  epoch 8 | step 211,000/294,070 | loss 0.8199 | grad norm 6.316 | 114.6 steps/s
+  epoch 8 | step 212,000/294,070 | loss 0.7849 | grad norm 2.205 | 114.6 steps/s
+  epoch 8 | step 213,000/294,070 | loss 0.8199 | grad norm 6.197 | 114.7 steps/s
+  epoch 8 | step 214,000/294,070 | loss 0.8010 | grad norm 3.481 | 114.8 steps/s
+  epoch 8 | step 215,000/294,070 | loss 0.8071 | grad norm 5.820 | 114.8 steps/s
+  epoch 8 | step 216,000/294,070 | loss 0.8334 | grad norm 2.054 | 114.9 steps/s
+  epoch 8 | step 217,000/294,070 | loss 0.8018 | grad norm 2.460 | 114.9 steps/s
+  epoch 8 | step 218,000/294,070 | loss 0.7777 | grad norm 4.149 | 115.0 steps/s
+  epoch 8 | step 219,000/294,070 | loss 0.7882 | grad norm 2.731 | 115.0 steps/s
+  epoch 8 | step 220,000/294,070 | loss 0.7856 | grad norm 4.710 | 115.1 steps/s
+  epoch 8 | step 221,000/294,070 | loss 0.8421 | grad norm 5.325 | 115.1 steps/s
+  epoch 8 | step 222,000/294,070 | loss 0.7937 | grad norm 2.839 | 115.2 steps/s
+  epoch 8 | step 223,000/294,070 | loss 0.7862 | grad norm 5.154 | 115.3 steps/s
+  epoch 8 | step 224,000/294,070 | loss 0.7828 | grad norm 3.976 | 115.3 steps/s
+  epoch 8 | step 225,000/294,070 | loss 0.8045 | grad norm 16.807 | 115.4 steps/s
+  epoch 8 | step 226,000/294,070 | loss 0.7890 | grad norm 3.193 | 115.4 steps/s
+  epoch 8 | step 227,000/294,070 | loss 0.7804 | grad norm 9.198 | 115.5 steps/s
+  epoch 8 | step 228,000/294,070 | loss 0.7919 | grad norm 5.484 | 115.5 steps/s
+  epoch 8 | step 229,000/294,070 | loss 0.8043 | grad norm 4.397 | 115.6 steps/s
+  epoch 8 | step 230,000/294,070 | loss 0.7826 | grad norm 2.057 | 115.6 steps/s
+  epoch 8 | step 231,000/294,070 | loss 0.8065 | grad norm 8.313 | 115.7 steps/s
+  epoch 8 | step 232,000/294,070 | loss 0.8003 | grad norm 3.503 | 115.7 steps/s
+  epoch 8 | step 233,000/294,070 | loss 0.7560 | grad norm 8.458 | 115.8 steps/s
+  epoch 8 | step 234,000/294,070 | loss 0.8190 | grad norm 3.530 | 115.8 steps/s
+  epoch 8 | step 235,000/294,070 | loss 0.7908 | grad norm 2.165 | 115.9 steps/s
+  finished epoch 8/10
+  epoch 9 | step 236,000/294,070 | loss 0.7870 | grad norm 5.166 | 115.9 steps/s
+  epoch 9 | step 237,000/294,070 | loss 0.7804 | grad norm 4.481 | 116.0 steps/s
+  epoch 9 | step 238,000/294,070 | loss 0.8016 | grad norm 15.654 | 116.0 steps/s
+  epoch 9 | step 239,000/294,070 | loss 0.7753 | grad norm 3.081 | 116.1 steps/s
+  epoch 9 | step 240,000/294,070 | loss 0.7810 | grad norm 5.790 | 116.1 steps/s
+  epoch 9 | step 241,000/294,070 | loss 0.7803 | grad norm 4.684 | 116.1 steps/s
+  epoch 9 | step 242,000/294,070 | loss 0.8024 | grad norm 5.631 | 116.2 steps/s
+  epoch 9 | step 243,000/294,070 | loss 0.7788 | grad norm 2.090 | 116.2 steps/s
+  epoch 9 | step 244,000/294,070 | loss 0.7915 | grad norm 10.435 | 116.3 steps/s
+  epoch 9 | step 245,000/294,070 | loss 0.8062 | grad norm 2.581 | 116.3 steps/s
+  epoch 9 | step 246,000/294,070 | loss 0.8002 | grad norm 2.649 | 116.4 steps/s
+  epoch 9 | step 247,000/294,070 | loss 0.8264 | grad norm 3.576 | 116.4 steps/s
+  epoch 9 | step 248,000/294,070 | loss 0.8201 | grad norm 2.234 | 116.5 steps/s
+  epoch 9 | step 249,000/294,070 | loss 0.7850 | grad norm 2.361 | 116.5 steps/s
+  epoch 9 | step 250,000/294,070 | loss 0.7950 | grad norm 8.554 | 116.6 steps/s
+  epoch 9 | step 251,000/294,070 | loss 0.7967 | grad norm 7.132 | 116.6 steps/s
+  epoch 9 | step 252,000/294,070 | loss 0.7840 | grad norm 3.272 | 116.6 steps/s
+  epoch 9 | step 253,000/294,070 | loss 0.8034 | grad norm 4.015 | 116.7 steps/s
+  epoch 9 | step 254,000/294,070 | loss 0.8019 | grad norm 1.744 | 116.7 steps/s
+  epoch 9 | step 255,000/294,070 | loss 0.7942 | grad norm 2.792 | 116.8 steps/s
+  epoch 9 | step 256,000/294,070 | loss 0.8143 | grad norm 2.765 | 116.8 steps/s
+  epoch 9 | step 257,000/294,070 | loss 0.8130 | grad norm 3.524 | 116.9 steps/s
+  epoch 9 | step 258,000/294,070 | loss 0.7442 | grad norm 3.378 | 116.9 steps/s
+  epoch 9 | step 259,000/294,070 | loss 0.7830 | grad norm 5.598 | 116.9 steps/s
+  epoch 9 | step 260,000/294,070 | loss 0.7940 | grad norm 3.539 | 117.0 steps/s
+  epoch 9 | step 261,000/294,070 | loss 0.7958 | grad norm 4.372 | 117.0 steps/s
+  epoch 9 | step 262,000/294,070 | loss 0.7817 | grad norm 3.078 | 117.1 steps/s
+  epoch 9 | step 263,000/294,070 | loss 0.7903 | grad norm 1.969 | 117.1 steps/s
+  epoch 9 | step 264,000/294,070 | loss 0.8175 | grad norm 3.287 | 117.1 steps/s
+  finished epoch 9/10
+  epoch 10 | step 265,000/294,070 | loss 0.8069 | grad norm 3.280 | 117.2 steps/s
+  epoch 10 | step 266,000/294,070 | loss 0.8094 | grad norm 3.087 | 117.2 steps/s
+  epoch 10 | step 267,000/294,070 | loss 0.8108 | grad norm 3.731 | 117.3 steps/s
+  epoch 10 | step 268,000/294,070 | loss 0.7681 | grad norm 2.568 | 117.3 steps/s
+  epoch 10 | step 269,000/294,070 | loss 0.7794 | grad norm 2.875 | 117.3 steps/s
+  epoch 10 | step 270,000/294,070 | loss 0.7601 | grad norm 4.561 | 117.4 steps/s
+  epoch 10 | step 271,000/294,070 | loss 0.8115 | grad norm 3.629 | 117.4 steps/s
+  epoch 10 | step 272,000/294,070 | loss 0.8216 | grad norm 1.189 | 117.4 steps/s
+  epoch 10 | step 273,000/294,070 | loss 0.8054 | grad norm 4.422 | 117.5 steps/s
+  epoch 10 | step 274,000/294,070 | loss 0.8093 | grad norm 2.600 | 117.5 steps/s
+  epoch 10 | step 275,000/294,070 | loss 0.7540 | grad norm 9.776 | 117.6 steps/s
+  epoch 10 | step 276,000/294,070 | loss 0.7883 | grad norm 3.720 | 117.6 steps/s
+  epoch 10 | step 277,000/294,070 | loss 0.7656 | grad norm 2.044 | 117.6 steps/s
+  epoch 10 | step 278,000/294,070 | loss 0.7858 | grad norm 2.654 | 117.7 steps/s
+  epoch 10 | step 279,000/294,070 | loss 0.7951 | grad norm 4.689 | 117.7 steps/s
+  epoch 10 | step 280,000/294,070 | loss 0.7785 | grad norm 2.530 | 117.7 steps/s
+  epoch 10 | step 281,000/294,070 | loss 0.7925 | grad norm 6.829 | 117.8 steps/s
+  epoch 10 | step 282,000/294,070 | loss 0.8047 | grad norm 2.888 | 117.8 steps/s
+  epoch 10 | step 283,000/294,070 | loss 0.8028 | grad norm 2.115 | 117.8 steps/s
+  epoch 10 | step 284,000/294,070 | loss 0.7714 | grad norm 5.646 | 117.9 steps/s
+  epoch 10 | step 285,000/294,070 | loss 0.7925 | grad norm 3.933 | 117.9 steps/s
+  epoch 10 | step 286,000/294,070 | loss 0.8068 | grad norm 4.756 | 117.9 steps/s
+  epoch 10 | step 287,000/294,070 | loss 0.7826 | grad norm 5.018 | 118.0 steps/s
+  epoch 10 | step 288,000/294,070 | loss 0.7968 | grad norm 4.482 | 118.0 steps/s
+  epoch 10 | step 289,000/294,070 | loss 0.7877 | grad norm 1.328 | 118.0 steps/s
+  epoch 10 | step 290,000/294,070 | loss 0.8032 | grad norm 10.120 | 118.1 steps/s
+  epoch 10 | step 291,000/294,070 | loss 0.7661 | grad norm 2.400 | 118.1 steps/s
+  epoch 10 | step 292,000/294,070 | loss 0.7802 | grad norm 5.088 | 118.1 steps/s
+  epoch 10 | step 293,000/294,070 | loss 0.7870 | grad norm 5.973 | 118.2 steps/s
+  epoch 10 | step 294,000/294,070 | loss 0.7893 | grad norm 2.020 | 118.2 steps/s
+  finished epoch 10/10
+Stage 1 done in 41.5 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed2/stage1/final_params.pkl
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage1 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           3.924                   6.3
+atac_acc_percent              70.938                  94.8
+kmer3_corr                     0.961                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -260.639                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed2/stage1
+Generating 10,000 sequences for Stage 2 ...
+Labeling them with the finetune oracle ...
+Saved 10,000 labeled sequences to /content/drive/MyDrive/sdpo_runs/runs/seed2/stage2/labeled_data.csv
+
+Stage 2: beta=0.4, N=200, epochs=2, lr=1e-05
+10,000 sequences -> 50 steps per epoch, 100 steps in total
+  finished epoch 1/2
+  finished epoch 2/2
+Stage 2 done in 1.9 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed2/stage2/final_params.pkl
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage2 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           5.145                   6.3
+atac_acc_percent              93.438                  94.8
+kmer3_corr                     0.944                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -258.428                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed2/stage2
+Generating 10,000 sequences for Stage 3 ...
+Labeling them with the finetune oracle ...
+Saved 10,000 labeled sequences to /content/drive/MyDrive/sdpo_runs/runs/seed2/stage3/labeled_data.csv
+
+Stage 3: beta=0.064, N=918, epochs=2, lr=7.4e-06
+10,000 sequences -> 11 steps per epoch, 22 steps in total
+  finished epoch 1/2
+  finished epoch 2/2
+Stage 3 done in 3.1 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed2/stage3/final_params.pkl
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage3 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           5.401                   6.3
+atac_acc_percent              95.000                  94.8
+kmer3_corr                     0.938                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -258.372                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed2/stage3
+Including seed 0 from /content/drive/MyDrive/sdpo_runs/runs/seed0/stage3/stage3_metrics.json
+Including seed 1 from /content/drive/MyDrive/sdpo_runs/runs/seed1/stage3/stage3_metrics.json
+Including seed 2 from /content/drive/MyDrive/sdpo_runs/runs/seed2/stage3/stage3_metrics.json
+
+=== Final SDPO model, mean over seeds [0, 1, 2] ===
+metric                          ours     paper          spread
+pred_activity_median           5.766       6.3       +/- 0.281
+atac_acc_percent              96.510      94.8       +/- 1.352
+kmer3_corr                     0.928       0.9       +/- 0.010
+app_log_lik_median          -255.989      -246       +/- 2.909
+
+Wrote /content/drive/MyDrive/sdpo_runs/runs/average_seeds_summary.json

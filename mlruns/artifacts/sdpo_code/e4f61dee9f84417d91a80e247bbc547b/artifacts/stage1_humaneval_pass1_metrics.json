@@ -1,0 +1,31 @@
+{
+  "benchmark": "humaneval",
+  "metric": "pass@1",
+  "num_problems": 164,
+  "num_passed": 33,
+  "pass_at_1": 0.20121951219512196,
+  "pass_at_1_percent": 20.12,
+  "status_counts": {
+    "fail": 88,
+    "syntax": 42,
+    "pass": 33,
+    "timeout": 1
+  },
+  "wall_seconds": 4438.6,
+  "mean_gen_seconds": 26.967,
+  "gen_config": {
+    "max_new_tokens": 128,
+    "steps": 128,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 200,
+    "alg": "p2",
+    "alg_temp": 0.5
+  },
+  "eval_config": {
+    "timeout_seconds": 8.0,
+    "seed": 0,
+    "max_problems": null
+  },
+  "model_id": "fredzzp/open-dcoder-0.5B"
+}

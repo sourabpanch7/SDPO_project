@@ -1,0 +1,17 @@
+{
+  "code_sha256": "93f91276693b55b9ef9828d66eed323378d85678d47d0d91ba8968aa14eab65f",
+  "files": {
+    "sdpo_code/harness/__init__.py": "3efedb24380524340e3dea25fef77903d4336131cc6adeaa26309a2e6deb6928",
+    "sdpo_code/harness/config.py": "20266b43292d4b1d3a34f516d311cea4095a13c857bb596c1921cab4273272ce",
+    "sdpo_code/harness/data.py": "f8cd5134e82ea1b9e0c63e82b221aa22add832f29ab74cc2ac41217d0fdbe33d",
+    "sdpo_code/harness/evaluate.py": "489b7b84f1b9ece75940a03c4e8971664d67b267242cdfe708388e588e7e3572",
+    "sdpo_code/harness/model.py": "9409843ff5c2b2dbe80884845c068e31ecbd828b86cb90c6e73855b71ed755d1",
+    "sdpo_code/harness/official_generation.py": "d9c746de8573f111f8cf5aa2efe6e8e549c93bf69a421be2d76f5057994207bb",
+    "sdpo_code/harness/preference_data.py": "74faa38b45805bcad64944fa7bfc1a4d941fe9eb765462ad342dbf79fc66db08",
+    "sdpo_code/harness/sandbox.py": "94eabee5db6a7829a25f493aeecfca87b8f8ac549656a78144ea7b12bbd34143",
+    "sdpo_code/harness/sdpo_loss.py": "10f7986e0d551626d9b444dd100a8afebf1cfde6e35d0cd6503b742b38ebf584",
+    "sdpo_code/notebooks/sdpo_code_colab_baseline.ipynb": "69e3df07d4d07c3fa50d8ee1cc50c227a6263ce6ff816b1efa385b9e060bece3",
+    "sdpo_code/scripts/00_baseline_eval.py": "8fc51056286279a829726867b3a3254d307f18fd0ee2f17cb1a59709a69835bf",
+    "sdpo_code/scripts/colab_run.py": "6325b11d4083f491c2b9fcefddc6b7fe508e7522529e568c3c398811c9c2fa97"
+  }
+}

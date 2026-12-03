@@ -2,3 +2,4 @@ ipykernel
 nbclient
 nbformat
 numpy
+mlflow>=3.0,!=3.17.0

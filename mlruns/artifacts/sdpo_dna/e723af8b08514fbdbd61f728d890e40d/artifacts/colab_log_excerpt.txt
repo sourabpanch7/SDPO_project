@@ -1,0 +1,28 @@
+===== python scripts/04_train_stage.py --root /content/drive/MyDrive/sdpo_runs --stage 2 =====
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+Devices: 1 x TPU v5 lite (tpu)
+Project folder: /content/drive/MyDrive/sdpo_runs
+Generating 10,000 sequences for Stage 2 ...
+Labeling them with the finetune oracle ...
+Saved 10,000 labeled sequences to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage2/labeled_data.csv
+
+Stage 2: beta=0.4, N=200, epochs=2, lr=1e-05
+10,000 sequences -> 50 steps per epoch, 100 steps in total
+  finished epoch 1/2
+  finished epoch 2/2
+Stage 2 done in 1.8 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage2/final_params.pkl
+Loaded 735,156 sequences of length 200 from gosai_all.csv
+Top 0.1% reference set: 736 sequences
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage2 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           5.673                   6.3
+atac_acc_percent              94.844                  94.8
+kmer3_corr                     0.943                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -257.797                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed0/stage2

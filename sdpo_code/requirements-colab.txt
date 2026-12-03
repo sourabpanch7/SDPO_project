@@ -1,0 +1,11 @@
+torch
+# Open-dCoder custom modeling_qwen2.py targets this transformers range.
+transformers==4.51.3
+accelerate
+huggingface_hub
+datasets
+numpy
+pandas
+tqdm
+human-eval
+peft==0.15.2

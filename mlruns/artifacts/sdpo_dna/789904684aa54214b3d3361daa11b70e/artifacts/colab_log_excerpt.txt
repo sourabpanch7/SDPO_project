@@ -1,0 +1,21 @@
+Generating 10,000 sequences for Stage 3 ...
+Labeling them with the finetune oracle ...
+Saved 10,000 labeled sequences to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage3/labeled_data.csv
+
+Stage 3: beta=0.064, N=918, epochs=2, lr=7.4e-06
+10,000 sequences -> 11 steps per epoch, 22 steps in total
+  finished epoch 1/2
+  finished epoch 2/2
+Stage 3 done in 3.1 minutes. Weights saved to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage3/final_params.pkl
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== stage3 (640 sequences) ===
+metric                          ours          paper (sdpo)
+pred_activity_median           6.084                   6.3
+atac_acc_percent              98.281                  94.8
+kmer3_corr                     0.915                   0.9
+jaspar_corr                  not run                 0.936
+app_log_lik_median          -251.893                  -246
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed1/stage3

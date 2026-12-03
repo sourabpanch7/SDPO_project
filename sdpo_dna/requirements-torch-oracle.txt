@@ -1,0 +1,7 @@
+# OPTIONAL. Only needed for
+#   * scripts/02_check_oracle_parity.py  (compares our JAX oracles with the original ones),
+#   * --oracle-backend torch            (run the original PyTorch oracles instead),
+#   * --jaspar                          (the JASPAR motif metric of paper Table 1).
+# The authors used gReLU 1.0.2.
+torch
+grelu==1.0.2

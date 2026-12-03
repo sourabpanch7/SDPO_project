@@ -1,0 +1,12 @@
+{
+  "code_sha256": "f3ba86cf62451a377cf4a2d77b43108405fbc130be0692f6d37f3d293194961e",
+  "files": {
+    "sdpo_code/colab/config.py": "8cf215a8574776b61a53ae908280d5217a297987bbb44b588377a1e126adae27",
+    "sdpo_code/colab/data.py": "4bae51230ab31a08fee27c0754354e593157ae6db573a35e00d62e06c9c3bcd9",
+    "sdpo_code/colab/grading.py": "da992ecf1ccca984eabe5e862670fc69070e6ddd09945067393c09905ce12ade",
+    "sdpo_code/colab/stages.py": "16f40a904357086c34b39159cb2ab57bcf063cb1c08d9d15f66a0b712d3b8912",
+    "sdpo_code/colab/tracking.py": "fbd96d1d596e23b2d624b078205012a836cad5ef083b88b376800194e889ecda",
+    "sdpo_code/log_results.py": "efc55a61f37b353775e4ad5cedea316138421493b8230539f7e325957fcdb641",
+    "sdpo_code/notebooks/sdpo_code_colab_execution.ipynb": "3311bbfca8806e9cde6f9c86b7e173a855cd6a34dc989cab6dccb2666c3e7178"
+  }
+}

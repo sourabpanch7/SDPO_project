@@ -1,0 +1,9 @@
+{
+  "code_sha256": "6d16ee06904335ad9685772bf75c79f0ceb7dd44da59dee24c007b694edf2d1b",
+  "files": {
+    "sdpo_code/notebooks/sdpo_code_colab_baseline.ipynb": "69e3df07d4d07c3fa50d8ee1cc50c227a6263ce6ff816b1efa385b9e060bece3",
+    "sdpo_code/scripts/00_baseline_eval.py": "8fc51056286279a829726867b3a3254d307f18fd0ee2f17cb1a59709a69835bf",
+    "sdpo_code/scripts/01_train_sdpo_lora.py": "a31c87890cab618ed06d1353087fb638ab50c41998def28115986850f8bc1aec",
+    "sdpo_code/scripts/colab_run.py": "6325b11d4083f491c2b9fcefddc6b7fe508e7522529e568c3c398811c9c2fa97"
+  }
+}

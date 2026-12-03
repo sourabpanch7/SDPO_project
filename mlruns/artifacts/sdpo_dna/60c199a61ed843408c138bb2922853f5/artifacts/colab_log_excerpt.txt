@@ -1,0 +1,14 @@
+
+################ seed 2 ################
+Generating 640 sequences ...
+Scoring with the evaluation oracle and the ATAC oracle ...
+Computing log-likelihoods under the pretrained model ...
+
+=== pretrained (640 sequences) ===
+metric                          ours    paper (pretrained)
+pred_activity_median           0.140                  0.17
+atac_acc_percent               1.094                   1.5
+kmer3_corr                    -0.060                -0.061
+jaspar_corr                  not run                 0.249
+app_log_lik_median          -261.689                  -261
+Saved metrics and sequences to /content/drive/MyDrive/sdpo_runs/runs/seed2/pretrained

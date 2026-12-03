@@ -1,0 +1,41 @@
+{
+  "delta_pp_fixed_vs_harness": 0.0,
+  "grader": "fixed-v1",
+  "legacy_label_agreement": 1.0,
+  "num_passed": 0,
+  "num_passed_harness": 0,
+  "num_passed_legacy": 0,
+  "num_problems": 164,
+  "pass_at_1": 0.0,
+  "pass_at_1_ci95": [
+    0.0,
+    0.022888247013851153
+  ],
+  "pass_at_1_harness": 0.0,
+  "pass_at_1_legacy": 0.0,
+  "pass_at_1_legacy_ci95": [
+    0.0,
+    0.022888247013851153
+  ],
+  "rows": 164,
+  "samples_per_task": 1,
+  "seconds": 21.4,
+  "source_file": "runs/baseline/humaneval_pass1_samples.jsonl",
+  "source_sha256": "49506152b35311b90d6df016f4a288df703afba27d9f5a8d478109cabee4bae3",
+  "status_counts": {
+    "fail": 25,
+    "syntax": 138,
+    "timeout": 1
+  },
+  "status_counts_harness": {
+    "fail": 21,
+    "syntax": 142,
+    "timeout": 1
+  },
+  "status_counts_legacy": {
+    "fail": 21,
+    "syntax": 142,
+    "timeout": 1
+  },
+  "unknown_task_ids": []
+}

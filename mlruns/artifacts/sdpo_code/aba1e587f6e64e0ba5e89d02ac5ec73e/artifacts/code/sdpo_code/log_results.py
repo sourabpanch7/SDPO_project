@@ -70,11 +70,6 @@ Open-dLLM `p2` sampler (128 steps, 128 tokens, T 0.8, top_p 0.95, top_k 200, see
 | `stage1-eval-humaneval` | 33/164 = 20.12 % | legacy grader |
 | `rescore-stage1_humaneval_partial` | **40/164 = 24.39 %** | fixed grader on the same samples |
 
-The legacy grader ran `prompt + completion.lstrip()`, which turns a code-first completion into an IndentationError,
-so 16.46 -> 20.12 is not a like-for-like comparison until the baseline p2 samples are re-graded. Published Open-dCoder
-numbers: HumanEval 20.8, MBPP 16.7 (pass@1). Each run's `code/` artifact holds the code that produced it; runs A/B were
-made by an earlier revision of the harness (see the `code_note` tag).
-
 New runs from `sdpo_code/notebooks/sdpo_code_colab_execution.ipynb` land here too (decision D-C2: experiment
 `sdpo_code`)."""
 

@@ -113,10 +113,12 @@ def ensure_experiment(client: Any, db_path: Path, name: str, note: str, tags: di
     return experiment_id
 
 
-def find_run(client: Any, experiment_id: str, run_name: str, digest: str) -> str | None:
+def find_run(client: Any, experiment_id: str, run_name: str, digest: str, parent: str | None = None) -> str | None:
+    """A finished run with this name and digest under this parent (None: a top-level run)."""
     runs = client.search_runs([experiment_id], filter_string=f"tags.source_digest = '{digest}'", max_results=50)
     for run in runs:
-        if run.info.run_name == run_name and run.info.status == "FINISHED":
+        if (run.info.run_name == run_name and run.info.status == "FINISHED"
+                and run.data.tags.get("mlflow.parentRunId") == parent):
             return run.info.run_id
     return None
 
@@ -151,13 +153,13 @@ class RunLogger:
         return hashlib.sha256(json.dumps({"logger": LOGGER_VERSION, "name": name, "inputs": inputs},
                                          sort_keys=True, default=str).encode()).hexdigest()
 
-    def existing(self, experiment_id: str, name: str, inputs: Any) -> str | None:
-        return None if self.relog else find_run(self.client, experiment_id, name, self.digest(name, inputs))
+    def existing(self, experiment_id: str, name: str, inputs: Any, parent: str | None = None) -> str | None:
+        return None if self.relog else find_run(self.client, experiment_id, name, self.digest(name, inputs), parent)
 
     def log(self, experiment_id: str, *, name: str, start_ms: int, end_ms: int, params: dict, metrics: dict,
             tags: dict, artifacts: list, digest_inputs: Any, parent: str | None = None, status: str = "FINISHED") -> str:
         digest = self.digest(name, digest_inputs)
-        existing = None if self.relog else find_run(self.client, experiment_id, name, digest)
+        existing = None if self.relog else find_run(self.client, experiment_id, name, digest, parent)
         if existing:
             self.logged.append({"run_name": name, "run_id": existing, "status": "ALREADY LOGGED"})
             return existing
@@ -270,7 +272,7 @@ def log_code_results(db_path: Path = DEFAULT_DB, results_dir: Path = RESULTS_DIR
             slug = file_slug(config, samples)
             name = f"rescore-{slug}"[:120]
             inputs = {"samples": file_sha256(samples), "grader": GRADER_VERSION}
-            existing = logger.existing(experiment_id, name, inputs)
+            existing = logger.existing(experiment_id, name, inputs, parent)
             if existing:
                 logger.logged.append({"run_name": name, "run_id": existing, "status": "ALREADY LOGGED"})
                 return existing

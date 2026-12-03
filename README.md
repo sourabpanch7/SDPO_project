@@ -70,3 +70,6 @@ shipped experiments are written next to the database either way.
 pip install pytest mlflow numpy
 python -m pytest sdpo_dna/tests sdpo_code/tests -q     # JAX tests need jax + optax; torch checks need torch
 ```
+ ## Results
+1. For SDPO on coder model -> https://github.com/sourabpanch7/SDPO_project
+2. For SPO on DNA model -> https://drive.google.com/drive/folders/1qjdhs1r43NxBmkVRfqfwuzQEWmZ793dQ?usp=drive_link
